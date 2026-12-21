@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction générale au droit — Support TMK Performances</title>
+<style>
+:root{
+  --prune:#8C1E70; --prune-fonce:#5E1349; --rose:#C77BAA; --rose-clair:#F4E6EE;
+  --gris:#3C3C3C; --gris-moyen:#8A7A85; --vert:#1E7A4F; --rouge:#B3241F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+     color:var(--gris);background:#2A1826;overflow:hidden}
+#scene{position:absolute;inset:0}
+.slide{width:100%;height:100%;background:#fff;padding:34px 50px 78px;display:flex;flex-direction:column;overflow:auto}
+body.avecScores .slide{padding-top:86px}
+.slide .haut{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--prune);margin-bottom:12px;flex:none}
+.slide h1{font-size:36px;color:var(--prune-fonce);margin-bottom:4px;flex:none;line-height:1.15}
+.slide .sst{font-style:italic;color:var(--gris-moyen);font-size:16px;margin-bottom:20px;flex:none}
+.slide .corps{flex:1;min-height:0;padding-bottom:14px}
+.pied{position:fixed;bottom:0;left:0;right:0;height:32px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 20px;font-size:11px;color:var(--gris-moyen);background:#fff;border-top:1px solid var(--rose-clair);
+      z-index:5;pointer-events:none}
+.pied .marque{letter-spacing:1.5px;text-transform:uppercase}
+.progression{position:fixed;top:0;left:0;height:3px;background:var(--prune);z-index:12;transition:width .2s}
+.aidenav{position:fixed;bottom:40px;right:20px;font-size:11px;color:var(--gris-moyen);z-index:6;pointer-events:none}
+
+.plein{background:var(--prune-fonce);color:#fff;justify-content:center;padding:0 80px}
+.plein h1{color:#fff;font-size:52px}
+.plein .marque{font-size:13px;letter-spacing:5px;color:var(--rose);margin-bottom:24px}
+.plein .sst{color:#E8DCE5;font-style:normal;font-size:19px;margin-top:12px}
+.plein .bas{margin-top:36px;font-size:14px;color:var(--rose)}
+.transition{background:var(--prune);color:#fff;justify-content:center;padding:0 80px}
+.transition .eti{font-size:13px;letter-spacing:5px;color:var(--rose-clair);margin-bottom:12px}
+.transition h1{color:#fff;font-size:46px}
+.transition .sst{color:#F4E6EE;font-style:normal;font-size:19px;margin-top:8px}
+
+.colonnes{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quatre{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.quatre.six{grid-template-columns:repeat(3,1fr)}
+.col .chapeau{background:var(--prune);color:#fff;text-align:center;padding:12px;font-size:20px;font-weight:700}
+.col.fonce .chapeau{background:var(--prune-fonce)}
+.col .sous{background:var(--rose-clair);text-align:center;padding:7px;font-style:italic;font-size:14px}
+.col .corps2{padding:14px 4px 0}
+.lab{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--prune);margin:14px 0 6px}
+.lab:first-child{margin-top:0}
+.p17{font-size:17px}
+ul.puces{list-style:none}
+ul.puces li{padding:4px 0 4px 18px;position:relative;font-size:16px}
+ul.puces li::before{content:"•";position:absolute;left:3px;color:var(--rose);font-size:18px}
+.liste{border:1px solid var(--rose-clair);border-top:none}
+.liste.bord{border-top:1px solid var(--rose-clair)}
+.ligne{display:flex;gap:14px;align-items:baseline;padding:9px 13px;border-bottom:1px solid var(--rose-clair)}
+.ligne:last-child{border-bottom:none}
+.ligne:nth-child(odd){background:#FDFAFC}
+.ligne .cle{width:175px;flex:none;font-size:13px;font-style:italic;color:var(--prune)}
+.ligne .val{flex:1;font-size:16px}
+.petit .ligne{padding:5px 12px}
+.petit .ligne .cle{width:150px;font-size:12px}
+.petit .ligne .val{font-size:13px}
+.pied2{margin-top:18px;background:var(--rose-clair);border-left:5px solid var(--prune);padding:12px 16px;font-size:15px}
+.pied2 b{color:var(--prune-fonce)}
+.pied2.masquee{display:none}
+.consigne{font-size:15px;margin:12px 0;color:var(--gris)}
+.fiche{border:1px solid var(--rose-clair);border-top:3px solid var(--prune);padding:12px 14px}
+.fiche .eti{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--prune);
+            display:inline-block;padding:2px 8px;margin-bottom:7px}
+.fiche.interp .eti{background:var(--gris-moyen)}
+.fiche h3{font-size:18px;color:var(--prune-fonce);margin-bottom:5px}
+.fiche p{font-size:14px;line-height:1.4}
+.objectif{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rose-clair)}
+.objectif .n{width:36px;height:36px;flex:none;border-radius:50%;background:var(--prune);color:#fff;font-size:17px;
+             font-weight:700;display:flex;align-items:center;justify-content:center}
+.objectif .t{font-size:18px;font-weight:600;color:var(--prune-fonce)}
+.objectif .d{font-size:14px;color:var(--gris-moyen);margin-top:2px}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.etg{color:#fff;text-align:center;padding:10px;font-size:16px;font-weight:600;border-radius:3px}
+.frise{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.frise .et{border:1px solid var(--rose-clair);border-top:4px solid var(--prune);padding:12px}
+.frise .n{width:26px;height:26px;border-radius:50%;background:var(--prune);color:#fff;font-size:13px;font-weight:700;
+          display:flex;align-items:center;justify-content:center;margin-bottom:7px}
+.frise .l{font-size:16px;font-weight:600;color:var(--prune-fonce);margin-bottom:2px}
+.frise .s{font-size:12px;color:var(--gris-moyen);margin-top:4px}
+.mental{display:flex;gap:22px;align-items:center}
+.mental .centre{background:var(--prune-fonce);color:#fff;padding:26px;font-size:19px;font-weight:700;text-align:center;
+                border-radius:8px;flex:none;width:200px}
+.mental .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}
+.mental .br{border:1px solid var(--rose-clair);border-left:4px solid var(--rose);padding:14px;font-size:15px;
+            color:var(--prune-fonce);font-weight:600}
+table.comp{width:100%;border-collapse:collapse;font-size:15px}
+table.comp th{background:var(--prune);color:#fff;padding:9px 10px;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+table.comp th:first-child{background:var(--prune-fonce)}
+table.comp td{padding:8px 10px;border-bottom:1px solid var(--rose-clair)}
+table.comp tr:nth-child(even) td{background:#FDFAFC}
+table.comp td:first-child{font-style:italic;color:var(--prune)}
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.prog .titrecol{background:var(--prune);color:#fff;padding:7px 13px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.prog .l{display:flex;gap:12px;padding:7px 13px;border-bottom:1px solid var(--rose-clair);font-size:15px}
+.prog .l .h{width:105px;flex:none;color:var(--prune);font-weight:600}
+.prog .l .s{display:block;font-size:12px;color:var(--gris-moyen)}
+.prog .l.pause{background:#FDFAFC;color:var(--gris-moyen)}
+.setup{margin-top:16px;border:1px solid var(--rose-clair);border-left:5px solid var(--prune);padding:13px 16px;background:#FDFAFC}
+.setup h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--prune);margin-bottom:8px}
+.setup .champs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.setup input{width:100%;padding:8px 10px;border:1.5px solid var(--rose);border-radius:4px;font-size:15px;font-family:inherit}
+.setup input:focus{outline:none;border-color:var(--prune)}
+
+.def{color:var(--prune-fonce);border:none;border-bottom:1.5px dotted var(--prune);cursor:pointer;background:none;
+     font:inherit;padding:0 1px;text-align:left}
+.def:hover{background:var(--rose-clair)}
+.def::after{content:"?";display:inline-block;margin-left:5px;font-size:10px;font-weight:700;width:14px;height:14px;
+            line-height:14px;text-align:center;border-radius:50%;background:var(--rose);color:#fff;vertical-align:2px}
+.chapeau .def,.etg .def,.tt .def,table.comp th .def{color:#fff;border-bottom-color:rgba(255,255,255,.7)}
+.chapeau .def::after,.etg .def::after,.tt .def::after,table.comp th .def::after{background:#fff;color:var(--prune-fonce)}
+
+.carte{border:1px solid var(--rose-clair);border-top:4px solid var(--prune)}
+.carte .tt{background:var(--prune);color:#fff;padding:9px 13px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.carte .chiffre{padding:12px;text-align:center;font-size:20px;font-weight:700;color:var(--prune-fonce);background:var(--rose-clair)}
+.carte .corps3{padding:12px;font-size:14px}
+
+.enonce{border:1px solid var(--rose-clair);border-left:6px solid var(--prune);padding:12px 16px;display:flex;gap:16px;
+        align-items:baseline;margin-bottom:12px}
+.enonce .num{font-size:28px;font-weight:700;color:var(--rose);line-height:1}
+.enonce .txt{font-size:21px;font-weight:600;color:var(--prune-fonce)}
+.etape h3{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--prune);border-bottom:2px solid var(--rose);
+          padding-bottom:4px;margin-bottom:8px}
+.etape.masquee{display:none}
+.qligne{display:flex;align-items:center;gap:12px;padding:7px 12px;border-bottom:1px solid var(--rose-clair)}
+.qligne:last-child{border-bottom:none}
+.qligne .lib{flex:1;font-size:16px}
+.jetons{display:flex;gap:5px}
+.jeton{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rose);background:#fff;color:var(--rose);
+       font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.jeton.actif{background:var(--prune);border-color:var(--prune);color:#fff}
+.jeton.juste{background:var(--vert);border-color:var(--vert);color:#fff}
+.jeton.faux{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.qligne.bonne{background:#E7F4EE}
+.qligne.bonne .lib{color:var(--vert);font-weight:700}
+.grand .qligne{padding:11px 12px}
+.grand .lib{font-size:18px;font-weight:600;color:var(--prune-fonce)}
+.correction{border:1px solid var(--rose-clair);border-left:6px solid var(--vert);padding:12px 16px;margin-top:12px}
+.correction.masquee{display:none}
+.correction .rep{font-size:18px;font-weight:700;color:var(--prune-fonce);margin-bottom:4px}
+.correction .just{font-size:15px}
+.btn{background:var(--prune);color:#fff;padding:10px 18px;border-radius:4px;font-size:15px;font-weight:600;border:none;
+     cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--prune-fonce)}
+.btn:disabled{background:#D8CCD4;cursor:not-allowed}
+.btn.secondaire{background:#fff;color:var(--prune);border:1.5px solid var(--rose)}
+.barre{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.aide{font-size:13px;color:var(--gris-moyen)}
+
+.grille{width:100%;border-collapse:collapse;font-size:15px}
+.grille th{background:var(--prune);color:#fff;padding:8px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.grille th:first-child{background:var(--prune-fonce);text-align:left}
+.grille td{padding:7px 9px;border-bottom:1px solid var(--rose-clair);text-align:center}
+.grille td:first-child{text-align:left;font-size:15px}
+.grille tr:nth-child(even) td{background:#FDFAFC}
+.grille .tot td{background:var(--rose-clair);font-weight:700;color:var(--prune-fonce)}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper button{width:24px;height:24px;border-radius:4px;border:1.5px solid var(--rose);background:#fff;color:var(--prune);
+                font-size:14px;font-weight:700;cursor:pointer;line-height:1;font-family:inherit}
+.stepper button:hover{background:var(--rose-clair)}
+.stepper .v{min-width:22px;font-weight:700;color:var(--prune-fonce)}
+.reveler{font-size:12px;color:var(--prune);background:none;border:none;cursor:pointer;text-decoration:underline;font-family:inherit}
+.corrige{font-size:13px;color:var(--vert);margin-top:4px;display:none}
+.corrige.ouvert{display:block}
+.chr .cle.num{width:auto;min-width:64px;font-style:normal;font-weight:700}
+.chr.reveal .cle .rg{color:var(--vert)}
+.chrsaisie{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.chrsaisie .nomeq{width:120px;flex:none;font-size:13px;color:var(--prune);font-style:italic;
+                  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrsaisie input{flex:1;padding:7px 9px;border:1.5px solid var(--rose);border-radius:4px;font-size:15px;font-family:inherit}
+.chrsaisie input:focus{outline:none;border-color:var(--prune)}
+.chrsaisie .verdict{min-width:110px;font-size:14px;font-weight:700;letter-spacing:1px}
+.chrsaisie .verdict .ok{color:var(--vert)}
+.chrsaisie .verdict .ko{color:var(--rouge)}
+.chrsaisie .verdict .gris{color:var(--gris-moyen);font-weight:400;letter-spacing:0;font-size:12px}
+.suite{font-size:19px;font-weight:700;color:var(--prune-fonce);letter-spacing:1px}
+.masquee{display:none}
+
+#scores{position:fixed;top:0;left:0;right:0;background:var(--prune-fonce);color:#fff;display:none;gap:10px;padding:9px 20px;z-index:11}
+#scores.visible{display:flex}
+#scores .e{flex:1;border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:5px 10px}
+#scores .e .n{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--rose);white-space:nowrap;
+              overflow:hidden;text-overflow:ellipsis}
+#scores .e .p{font-size:17px;font-weight:700}
+
+.voile{position:fixed;inset:0;background:rgba(40,20,35,.6);display:none;align-items:center;justify-content:center;
+       padding:24px;z-index:60}
+.voile.ouvert{display:flex}
+.popup{background:#fff;max-width:700px;width:100%;max-height:84vh;overflow:auto;border-radius:8px}
+.popup .tete{background:var(--prune-fonce);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;
+             gap:16px;position:sticky;top:0}
+.popup .tete h2{font-size:21px}
+.popup .tete .cat{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}
+.fermer{background:rgba(255,255,255,.15);color:#fff;border-radius:4px;width:30px;height:30px;font-size:17px;border:none;
+        cursor:pointer;flex:none;font-family:inherit}
+.popup .contenu{padding:20px 22px 24px;font-size:16px}
+.popup .contenu p{margin-bottom:11px}
+.popup .dire{background:var(--rose-clair);border-left:4px solid var(--prune);padding:11px 15px;font-style:italic;
+             color:var(--prune-fonce);margin:13px 0}
+.popup .alerte{border-left:4px solid var(--gris-moyen);padding:9px 15px;font-size:14px;color:var(--gris-moyen)}
+.popup .alerte b{color:var(--gris)}
+
+#sommaire{position:fixed;inset:0;background:rgba(42,24,38,.97);color:#fff;display:none;padding:40px 50px;overflow:auto;z-index:70}
+#sommaire.ouvert{display:block}
+#sommaire h2{font-size:22px;margin-bottom:18px}
+#sommaire .g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+#sommaire .v{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:10px 12px;
+             cursor:pointer;font-size:13px;color:#fff;text-align:left;font-family:inherit}
+#sommaire .v:hover{background:var(--prune)}
+#sommaire .v .n{font-size:10px;color:var(--rose);letter-spacing:1px}
+.podium{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.place{border:1px solid var(--rose-clair);padding:18px;text-align:center}
+.place.premier{border:2px solid var(--prune);background:var(--rose-clair)}
+.place .rang{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--prune)}
+.place .nom{font-size:18px;font-weight:700;color:var(--prune-fonce);margin:5px 0}
+.place .pts{font-size:30px;font-weight:700;color:var(--prune)}
+
+.petitchap{font-size:13px !important;letter-spacing:1.5px;text-transform:uppercase;padding:6px !important}
+</style>
+<style>.noteform{display:none}body.mode-form .noteform{display:block}#badgeForm{position:fixed;right:10px;bottom:8px;font:600 11px sans-serif;background:#c8a96b;color:#0d2b56;padding:3px 8px;border-radius:3px;display:none;z-index:9999}body.mode-form #badgeForm{display:block}</style></head>
+<body>
+
+<div class="progression" id="progression"></div>
+<div id="scores"></div>
+<div id="scene"></div>
+
+<div class="pied">
+  <span class="marque">TMK Performances · Concilian · Introduction au droit</span>
+  <span id="numslide"></span>
+</div>
+<div class="aidenav">← → naviguer · S scores · F notes intervenant · Échap sommaire</div>
+
+<div class="voile" id="voile" onclick="if(event.target===this) fermerDef()">
+  <div class="popup" role="dialog" aria-modal="true">
+    <div class="tete">
+      <div><div class="cat" id="popCat"></div><h2 id="popTitre"></h2></div>
+      <button class="fermer" onclick="fermerDef()" aria-label="Fermer">×</button>
+    </div>
+    <div class="contenu" id="popContenu"></div>
+  </div>
+</div>
+
+<div id="sommaire"></div>
+
+<script>
+const DEFS = {
+ "dossier": {
+  "cat": "Fil rouge de la journée",
+  "titre": "Le dossier 2026-118",
+  "txt": [
+   "DUPONT SARL contre MARTIN SAS : une fraiseuse vendue 18 000 € HT (21 600 € TTC) le 15 mars 2024, payable à 30 jours, jamais réglée. Injonction de payer, saisie-attribution, puis redressement judiciaire de MARTIN : le dossier arrive chez Concilian le 8 janvier 2026.",
+   "Une question s'ouvre à la fin de chaque séquence, et la question de la journée se referme à 16h15 : aurait-on pu récupérer les 21 600 € ?"
+  ],
+  "dire": "« Ce dossier va vous suivre toute la journée. Chaque séquence vous donne un morceau de la réponse. »",
+  "alerte": "Réponse à faire émerger en clôture : oui, par l'une ou l'autre voie. Soit une clause de réserve de propriété écrite au plus tard à la livraison, avec revendication dans les 3 mois de la publication du jugement ; soit une saisie-attribution pratiquée avant le 1er septembre 2025, date de cessation des paiements. Aujourd'hui : déclarer la créance avant le 14 janvier 2026. Ne la donnez pas avant."
+ },
+ "autonomie": {
+  "cat": "Principe du droit privé",
+  "titre": "L'autonomie de la volonté",
+  "txt": [
+   "Entre personnes privées, on n'est engagé que parce qu'on l'a voulu. On choisit de contracter ou non, avec qui, et on fixe librement le contenu de l'accord. Le contrat signé fait la loi entre les parties.",
+   "D'où l'importance du contrat dans un dossier de recouvrement : c'est la loi applicable au litige, et c'est votre première pièce."
+  ],
+  "dire": "« En droit privé, c'est vous qui écrivez la règle. L'État ne vous impose ni de vendre, ni à qui, ni à quel prix. »",
+  "alerte": "La limite : l'ordre public. En droit de la consommation, une clause abusive est réputée non écrite et le formalisme s'impose."
+ },
+ "egalite": {
+  "cat": "Principe du droit privé",
+  "titre": "L'égalité des parties",
+  "txt": [
+   "Aucune des deux parties n'a de pouvoir sur l'autre. Un créancier ne peut pas se payer tout seul : il lui faut un juge, puis un titre exécutoire, puis un commissaire de justice."
+  ],
+  "dire": "« Vous n'avez aucun pouvoir sur votre débiteur. Vous avez des droits — ce n'est pas la même chose. »"
+ },
+ "prerogatives": {
+  "cat": "Principe du droit public",
+  "titre": "Les prérogatives de puissance publique",
+  "txt": [
+   "L'administration décide seule, sans l'accord de l'administré, et sa décision s'applique immédiatement.",
+   "Surtout : elle se délivre à elle-même son titre exécutoire. Le Trésor n'a pas besoin d'un juge pour saisir un compte, il émet un titre de perception et exécute."
+  ],
+  "dire": "« Là où vous devez demander à un juge, l'administration signe elle-même. C'est ça, la puissance publique. »"
+ },
+ "prive": {
+  "cat": "Famille du droit",
+  "titre": "Le droit privé",
+  "txt": [
+   "Il régit les rapports entre personnes privées : particuliers, entreprises, associations. Personne n'y détient de pouvoir sur l'autre.",
+   "C'est le droit du recouvrement."
+  ],
+  "dire": "« Tout ce que vous faites au quotidien se joue dans cette colonne. »"
+ },
+ "public": {
+  "cat": "Famille du droit",
+  "titre": "Le droit public",
+  "txt": [
+   "Il régit l'organisation de l'État et les rapports entre l'administration et les administrés.",
+   "Il n'apparaît dans votre métier que par la bande, quand le créancier est public."
+  ],
+  "dire": "« Vous n'y touchez presque jamais, mais vous croisez ses effets dès qu'une administration est au dossier. »"
+ },
+ "civil": {
+  "cat": "Domaine du droit privé",
+  "titre": "Le droit civil",
+  "txt": [
+   "Il régit la vie courante : contrats, responsabilité, propriété, famille, successions.",
+   "On l'appelle droit commun parce qu'il s'applique par défaut, chaque fois qu'aucune règle spéciale n'en dispose autrement."
+  ],
+  "dire": "« Quand aucun texte spécial ne répond, on retombe toujours sur le Code civil. »"
+ },
+ "commercial": {
+  "cat": "Domaine du droit privé",
+  "titre": "Le droit commercial",
+  "txt": [
+   "Il s'applique aux commerçants et aux actes de commerce : sociétés, fonds de commerce, effets de commerce, procédures collectives.",
+   "Conséquence directe : un litige entre deux commerçants relève du tribunal de commerce."
+  ],
+  "dire": "« Savoir si votre débiteur est commerçant change la juridiction que vous saisissez. »"
+ },
+ "travail": {
+  "cat": "Domaine du droit privé",
+  "titre": "Le droit du travail",
+  "txt": [
+   "Il régit la relation entre l'employeur et le salarié. Les litiges individuels vont au conseil de prud'hommes."
+  ],
+  "alerte": "Rangé en droit privé, comme dans toutes les présentations classiques, il comporte une forte dose d'ordre public. Si un stagiaire le relève, il a raison."
+ },
+ "dip": {
+  "cat": "Domaine du droit privé",
+  "titre": "Le droit international privé",
+  "txt": [
+   "Il tranche les litiges entre personnes privées lorsqu'un élément étranger est en jeu : un débiteur domicilié à l'étranger, un contrat conclu ailleurs.",
+   "Il répond à deux questions : quel juge est compétent, et quelle loi s'applique."
+  ],
+  "dire": "« Dès qu'une frontière apparaît dans le dossier, ces deux questions se posent avant toute action. »"
+ },
+ "constit": {
+  "cat": "Domaine du droit public",
+  "titre": "Le droit constitutionnel",
+  "txt": [
+   "Il organise les pouvoirs publics et garantit les libertés fondamentales. C'est lui qui pose le sommet de la hiérarchie des normes."
+  ],
+  "dire": "« C'est l'étage au-dessus de tous les autres : aucune loi ne peut lui être contraire. »"
+ },
+ "administratif": {
+  "cat": "Domaine du droit public",
+  "titre": "Le droit administratif",
+  "txt": [
+   "Il régit l'action de l'administration et ses litiges avec les administrés : actes administratifs, marchés publics, services publics.",
+   "Il est jugé par un ordre de juridiction distinct."
+  ],
+  "dire": "« C'est le droit qui a son propre juge. »"
+ },
+ "fiscal": {
+  "cat": "Domaine du droit public",
+  "titre": "Le droit fiscal",
+  "txt": [
+   "Il régit l'impôt : assiette, calcul, recouvrement et contentieux.",
+   "C'est le domaine où la puissance publique est la plus visible : l'administration fiscale émet elle-même son titre et poursuit sans juge."
+  ],
+  "dire": "« Les créanciers publics, fisc et URSSAF en tête, n'ont pas besoin d'un juge pour se délivrer un titre. »"
+ },
+ "dipu": {
+  "cat": "Domaine du droit public",
+  "titre": "Le droit international public",
+  "txt": [
+   "Il régit les rapports entre États et le fonctionnement des organisations internationales : traités, conventions, droit de l'Union européenne.",
+   "Il vous concerne indirectement, par les textes européens qui redescendent dans le droit de la consommation et le droit bancaire."
+  ],
+  "dire": "« C'est de là que viennent une bonne partie des règles que vous appliquez sans le savoir. »"
+ },
+ "penalmixte": {
+  "cat": "Le cas particulier",
+  "titre": "Le droit pénal, un droit mixte",
+  "txt": [
+   "Jugé par les juridictions de l'ordre judiciaire, donc rattaché au droit privé par tradition. Mais il oppose l'État à un individu et protège l'intérêt général : d'où sa qualification de mixte."
+  ],
+  "dire": "« Il est jugé côté judiciaire, mais c'est l'État qui poursuit. »",
+  "alerte": "C'est le piège de la question 1 du QCM bilan, qui attend « mixte ». Servez la réponse et passez, n'ouvrez pas le débat doctrinal."
+ },
+ "constitution": {
+  "cat": "Hiérarchie des normes",
+  "titre": "La Constitution et le bloc de constitutionnalité",
+  "txt": [
+   "Sommet de la pyramide. Le bloc comprend la Constitution de 1958, la Déclaration de 1789, le préambule de 1946 et la Charte de l'environnement.",
+   "Aucune loi ne peut lui être contraire, et le Conseil constitutionnel en assure le respect."
+  ],
+  "dire": "« C'est l'étage au-dessus de tous les autres. »"
+ },
+ "traites": {
+  "cat": "Hiérarchie des normes",
+  "titre": "Les traités et le droit de l'Union européenne",
+  "txt": [
+   "Les traités régulièrement ratifiés ont une autorité supérieure à celle des lois (art. 55 de la Constitution).",
+   "Le règlement européen s'applique directement, la directive doit être transposée."
+  ],
+  "dire": "« Vos règles sur le crédit et le TAEG sont d'origine européenne. »"
+ },
+ "organiques": {
+  "cat": "Hiérarchie des normes",
+  "titre": "Les lois organiques",
+  "txt": [
+   "Elles précisent l'organisation et le fonctionnement des pouvoirs publics prévus par la Constitution.",
+   "Votées selon une procédure renforcée et systématiquement contrôlées par le Conseil constitutionnel avant promulgation."
+  ],
+  "dire": "« Elles prolongent la Constitution. Elles sont au-dessus des lois ordinaires. »"
+ },
+ "loi": {
+  "cat": "Hiérarchie des normes",
+  "titre": "Lois ordinaires et ordonnances",
+  "txt": [
+   "La loi est votée par le Parlement dans les matières que lui réserve l'article 34 de la Constitution.",
+   "L'ordonnance permet au Gouvernement de légiférer sur habilitation du Parlement, pour un temps limité. La réforme des sûretés de 2021 est venue par ordonnance."
+  ],
+  "dire": "« Une ordonnance, c'est le Gouvernement qui légifère à la place du Parlement, avec son accord. »"
+ },
+ "reglement": {
+  "cat": "Hiérarchie des normes",
+  "titre": "Les règlements",
+  "txt": [
+   "Décrets et arrêtés. Ils précisent les modalités d'application de la loi et interviennent seuls dans les matières de l'article 37.",
+   "La forclusion biennale du crédit à la consommation figure dans la partie réglementaire du Code de la consommation."
+  ],
+  "dire": "« Beaucoup de vos règles de détail sont réglementaires, pas législatives. »"
+ },
+ "loifiche": {
+  "cat": "Source créatrice",
+  "titre": "La loi",
+  "txt": [
+   "Source principale du droit français, votée par le Parlement dans les matières que lui réserve l'article 34 : état des personnes, obligations civiles et commerciales, procédure pénale, impôts.",
+   "Tout ce qui n'y figure pas relève du règlement, c'est-à-dire du pouvoir exécutif."
+  ],
+  "dire": "« La loi ne peut pas tout faire : la Constitution lui assigne un domaine, le reste appartient au Gouvernement. »"
+ },
+ "coutume": {
+  "cat": "Source créatrice",
+  "titre": "La coutume",
+  "txt": [
+   "Une règle née de la répétition prolongée d'un usage, perçu comme obligatoire par ceux qui le pratiquent.",
+   "Résiduelle aujourd'hui, elle subsiste en droit commercial et maritime, et à travers les usages professionnels."
+  ],
+  "dire": "« Rare, mais elle existe encore : en matière commerciale, la solidarité entre débiteurs se présume par l'usage. »"
+ },
+ "jurisprudence": {
+  "cat": "Source d'interprétation",
+  "titre": "La jurisprudence",
+  "txt": [
+   "L'ensemble des décisions rendues par les juridictions. En théorie le juge ne crée pas la loi : il lui est interdit de poser des règles générales (art. 5 du Code civil).",
+   "En pratique, une jurisprudence constante a une autorité de fait considérable, et un revirement change le droit applicable."
+  ],
+  "dire": "« Le juge tranche un cas, il ne fait pas la loi générale. Mais quand il tranche toujours dans le même sens, cela revient au même. »"
+ },
+ "doctrine": {
+  "cat": "Source d'interprétation",
+  "titre": "La doctrine",
+  "txt": [
+   "Les travaux des juristes : manuels, traités, articles. Elle ne crée pas de droit, mais elle systématise, critique et influence le législateur comme les juges."
+  ],
+  "dire": "« C'est ce que les juristes écrivent sur le droit, pas le droit lui-même. »",
+  "alerte": "Ne citez pas d'auteurs ni de revues : c'est une signature de juriste et cela n'apporte rien au groupe."
+ },
+ "ordre_j": {
+  "cat": "Ordre de juridiction",
+  "titre": "L'ordre judiciaire",
+  "txt": [
+   "Il juge les litiges entre personnes privées et réprime les infractions. C'est l'ordre du recouvrement.",
+   "Deux degrés, première instance et appel, et une juridiction suprême : la Cour de cassation."
+  ],
+  "dire": "« Sauf exception, tout ce que vous faites se joue dans cette colonne. »"
+ },
+ "ordre_a": {
+  "cat": "Ordre de juridiction",
+  "titre": "L'ordre administratif",
+  "txt": [
+   "Il juge les litiges dans lesquels l'administration exerce ses pouvoirs.",
+   "Il existe parce qu'on a refusé, depuis la Révolution, que le juge ordinaire juge l'administration."
+  ],
+  "dire": "« L'administration a son propre juge. C'est une exception française. »"
+ },
+ "cassation": {
+  "cat": "Juridiction suprême",
+  "titre": "La Cour de cassation",
+  "txt": [
+   "Elle ne rejuge pas l'affaire : elle vérifie que les juges du fond ont bien appliqué la règle de droit. Si elle censure, elle casse et renvoie en principe devant une autre cour d'appel, ou la même autrement composée, parfois sans renvoi."
+  ],
+  "dire": "« Elle ne dit pas qui a raison sur les faits. Elle dit si la règle a été bien appliquée. »"
+ },
+ "tj": {
+  "cat": "Premier degré · judiciaire",
+  "titre": "Le tribunal judiciaire",
+  "txt": [
+   "Juge civil de droit commun : il connaît de tout ce qui n'est pas attribué à une autre juridiction.",
+   "Créé par la loi du 23 mars 2019 et en place depuis le 1er janvier 2020, par fusion du tribunal de grande instance et du tribunal d'instance. Le juge des contentieux de la protection y siège, compétent notamment pour le crédit à la consommation, le surendettement et les baux d'habitation, et le juge de l'exécution également."
+  ],
+  "dire": "« C'est le juge par défaut. »"
+ },
+ "tc": {
+  "cat": "Premier degré · judiciaire",
+  "titre": "Le tribunal de commerce",
+  "txt": [
+   "Litiges entre commerçants et actes de commerce, procédures collectives des commerçants, des sociétés commerciales et des artisans. Depuis le 1er janvier 2025, dans douze ressorts et à titre expérimental, il devient tribunal des activités économiques.",
+   "Ses juges sont des commerçants élus par leurs pairs, pas des magistrats de carrière."
+  ],
+  "dire": "« Savoir si votre débiteur est commerçant change la juridiction que vous saisissez. »"
+ },
+ "cph": {
+  "cat": "Premier degré · judiciaire",
+  "titre": "Le conseil de prud'hommes",
+  "txt": [
+   "Litiges individuels nés du contrat de travail. Composition paritaire employeurs et salariés, avec une phase de conciliation obligatoire."
+  ],
+  "dire": "« Un salarié impayé ne va jamais au tribunal de commerce. »"
+ },
+ "penal": {
+  "cat": "Premier degré · judiciaire",
+  "titre": "Tribunal correctionnel et cour d'assises",
+  "txt": [
+   "Le tribunal correctionnel juge les délits ; les crimes relèvent de la cour d'assises, avec un jury de citoyens, ou de la cour criminelle départementale pour les crimes punis de 15 ou 20 ans. Les contraventions relèvent du tribunal de police."
+  ],
+  "dire": "« Trois niveaux d'infraction, trois juridictions. »"
+ },
+ "appel": {
+  "cat": "Second degré · judiciaire",
+  "titre": "La cour d'appel",
+  "txt": [
+   "Elle rejuge l'affaire en fait et en droit, dans la limite des points du jugement critiqués par l'appel. Sa décision s'appelle un arrêt."
+  ],
+  "dire": "« L'appel rejuge tout. La cassation ne rejuge rien. »"
+ },
+ "ce": {
+  "cat": "Juridiction suprême",
+  "titre": "Le Conseil d'État",
+  "txt": [
+   "Sommet de l'ordre administratif, juge de cassation et conseiller du Gouvernement.",
+   "Il est juge de premier et dernier ressort pour les décrets."
+  ],
+  "dire": "« Pour un décret, on va directement au Conseil d'État. »"
+ },
+ "ta": {
+  "cat": "Premier degré · administratif",
+  "titre": "Le tribunal administratif",
+  "txt": [
+   "Juge de droit commun du contentieux administratif en première instance : décisions de mairie, de préfecture, contentieux fiscal, marchés publics."
+  ],
+  "dire": "« Un administré mécontent de sa mairie va là. »"
+ },
+ "caa": {
+  "cat": "Second degré · administratif",
+  "titre": "La cour administrative d'appel",
+  "txt": [
+   "Elle rejuge en appel les jugements des tribunaux administratifs. C'est l'équivalent administratif de la cour d'appel."
+  ],
+  "dire": "« Même architecture des deux côtés. »"
+ },
+ "specialisees": {
+  "cat": "Juridictions particulières",
+  "titre": "Les juridictions spécialisées",
+  "txt": [
+   "Cour nationale du droit d'asile, Cour des comptes et quelques autres. Elles relèvent du Conseil d'État en cassation."
+  ],
+  "dire": "« Vous n'en croiserez aucune. »"
+ },
+ "conflits": {
+  "cat": "Entre les deux ordres",
+  "titre": "Le Tribunal des conflits",
+  "txt": [
+   "Il tranche les conflits de compétence entre les deux ordres, qu'ils se déclarent tous deux compétents ou tous deux incompétents.",
+   "Paritaire : autant de membres de la Cour de cassation que du Conseil d'État."
+  ],
+  "dire": "« C'est l'arbitre entre les deux colonnes. Rare, mais il tombe dans les deux QCM. »"
+ },
+ "creance": {
+  "cat": "Lexique de la créance",
+  "titre": "La créance",
+  "txt": [
+   "Le droit d'exiger d'une autre personne le paiement d'une somme d'argent. Vue de l'autre côté, la même chose s'appelle une dette.",
+   "Pour être recouvrée par voie d'exécution forcée, elle doit être certaine, liquide et exigible : elle existe sans contestation sérieuse, son montant est chiffré, et son échéance est passée."
+  ],
+  "dire": "« Certaine, liquide, exigible. Trois mots à retenir : sans eux, aucune procédure ne démarre. »"
+ },
+ "debiteur": {
+  "cat": "Lexique de la créance",
+  "titre": "Le débiteur",
+  "txt": [
+   "La personne tenue d'exécuter une obligation envers un créancier. Ce peut être une personne physique ou une société.",
+   "Identifier précisément qui est débiteur est le premier travail du dossier : le gérant d'une SARL n'est pas la SARL."
+  ],
+  "dire": "« Vous ne poursuivez pas une entreprise, vous poursuivez une personne juridique. Ce n'est pas toujours celle qui vous répond au téléphone. »"
+ },
+ "chirographaire": {
+  "cat": "Lexique de la créance",
+  "titre": "Le créancier chirographaire",
+  "txt": [
+   "Un créancier qui ne dispose d'aucune sûreté. Il est payé après tous les autres, sur ce qui reste de l'actif.",
+   "En procédure collective, il ne récupère souvent rien ou presque."
+  ],
+  "dire": "« Chirographaire veut dire : vous êtes dans la file d'attente, et vous êtes au fond. »",
+  "alerte": "C'est la question 7 du QCM bilan. La bonne réponse est « créancier sans sûreté particulière »."
+ },
+ "privilegie": {
+  "cat": "Lexique de la créance",
+  "titre": "Le créancier privilégié",
+  "txt": [
+   "Un créancier auquel la loi ou une sûreté confère un droit de préférence : il est payé avant les chirographaires sur le prix du bien concerné.",
+   "Les privilégiés les plus fréquents sont le Trésor public, l'URSSAF et les salariés."
+  ],
+  "dire": "« Face à l'URSSAF et au Trésor, un fournisseur ordinaire passe toujours après. »"
+ },
+ "solidarite": {
+  "cat": "Lexique de la créance",
+  "titre": "La solidarité passive",
+  "txt": [
+   "Plusieurs débiteurs sont tenus chacun pour la totalité de la dette. Le créancier réclame le tout à celui qu'il choisit, et celui qui paie se retourne ensuite contre les autres.",
+   "C'est la situation classique du couple co-emprunteur, ou des associés d'une société en nom collectif."
+  ],
+  "dire": "« Vous n'avez pas à diviser votre réclamation. Vous prenez celui qui peut payer. »"
+ },
+ "cession": {
+  "cat": "Lexique de la créance",
+  "titre": "La cession de créance",
+  "txt": [
+   "Le transfert d'une créance à un tiers, qui devient le nouveau créancier. C'est le mécanisme qui fonde le rachat de portefeuilles de créances.",
+   "Elle n'est opposable au débiteur qu'une fois celui-ci informé."
+  ],
+  "dire": "« C'est ce qui explique qu'un débiteur reçoive un appel d'une société avec laquelle il n'a jamais rien signé. »",
+  "alerte": "Ne détaillez pas les formalités d'opposabilité. Si la question vient, elle va au parking."
+ },
+ "prescription": {
+  "cat": "Notion-pivot",
+  "titre": "La prescription extinctive",
+  "txt": [
+   "Le temps passe, le droit s'éteint. En droit commun, l'action se prescrit par cinq ans à compter du jour où le créancier a connu ou aurait dû connaître les faits lui permettant d'agir (art. 2224 du Code civil).",
+   "La dette n'est pas effacée : c'est l'action en justice qui devient irrecevable. Un débiteur qui paie une dette prescrite paie valablement."
+  ],
+  "dire": "« La créance existe toujours. C'est le droit d'aller devant un juge qui a disparu. »"
+ },
+ "interruption": {
+  "cat": "Prescription",
+  "titre": "Ce qui interrompt — et ce qui n'interrompt pas",
+  "txt": [
+   "L'interruption efface le délai écoulé et fait repartir un délai entier. Interrompent la prescription : la reconnaissance de dette par le débiteur, la demande en justice même en référé, une mesure conservatoire ou un acte d'exécution forcée.",
+   "N'interrompent pas : la mise en demeure, même recommandée, ni le dépôt d'une requête en injonction de payer. Seule la signification de l'ordonnance au débiteur produit l'effet interruptif."
+  ],
+  "dire": "« Vos relances et vos mises en demeure ne relancent pas le compteur. C'est le point le plus coûteux de la séquence. »",
+  "alerte": "Faites citer au groupe les trois actes qui interrompent : reconnaissance, demande en justice, acte d'exécution. Tout le reste ne compte pas."
+ },
+ "forclusion": {
+  "cat": "Notion-pivot",
+  "titre": "La forclusion",
+  "txt": [
+   "Un couperet. Passé le délai, l'action est éteinte, quels qu'aient été les échanges avec le débiteur entre-temps.",
+   "En crédit à la consommation, l'action en paiement doit être formée dans les deux ans de l'événement qui lui a donné naissance (art. R. 312-35 du Code de la consommation)."
+  ],
+  "dire": "« La prescription se discute. La forclusion, non. »",
+  "alerte": "Le juge peut relever la forclusion d'office. Un dossier forclos ne se rattrape pas en audience."
+ },
+ "prefix": {
+  "cat": "Forclusion",
+  "titre": "Un délai préfix",
+  "txt": [
+   "Un délai préfix ne se suspend pas et ne s'interrompt que dans des cas très limités, essentiellement la demande en justice.",
+   "C'est ce qui le distingue de la prescription, qui se relance dès que le débiteur reconnaît sa dette."
+  ],
+  "dire": "« Préfix veut dire : fixé d'avance, et rien ne le déplace. »"
+ },
+ "point_depart": {
+  "cat": "Forclusion",
+  "titre": "Le point de départ des deux ans",
+  "txt": [
+   "Le délai court à compter du premier incident de paiement non régularisé, ou du non-paiement des sommes dues après résiliation du contrat ou à son terme.",
+   "Si les échéances impayées ont été réaménagées, le point de départ devient le premier incident non régularisé postérieur à cet aménagement."
+  ],
+  "dire": "« Tout se joue sur une date : celle du premier impayé que personne n'a rattrapé. »"
+ },
+ "termes": {
+  "cat": "Forclusion",
+  "titre": "La dette payable par termes successifs",
+  "txt": [
+   "En crédit à la consommation, le délai de forclusion ne se découpe pas échéance par échéance : il court, pour tout ce qui est dû, y compris le capital, à compter du premier incident de paiement non régularisé.",
+   "La règle « le délai se divise comme la dette » vaut pour la prescription, notamment la prescription biennale du crédit immobilier : chaque échéance a son propre délai, et le capital restant dû court de la déchéance du terme."
+  ],
+  "dire": "« En crédit conso, une seule date compte : le premier impayé non régularisé. Le capital tombe avec les échéances. »"
+ },
+ "l218": {
+  "cat": "À ne pas confondre",
+  "titre": "La prescription biennale du droit de la consommation",
+  "txt": [
+   "L'action d'un professionnel contre un consommateur, pour les biens ou services qu'il lui fournit, se prescrit par deux ans (art. L. 218-2 du Code de la consommation). C'est une prescription, pas une forclusion.",
+   "Elle ne s'applique pas à l'action en paiement d'un crédit à la consommation, régie par la forclusion de l'article R. 312-35. On la rencontre notamment en crédit immobilier, où le délai court séparément pour chaque échéance impayée et, pour le capital, à compter de la déchéance du terme (Cass. 1re civ., 11 févr. 2016, n° 14-22.938).",
+   "Deux textes, deux mécanismes, la même durée."
+  ],
+  "dire": "« Deux ans dans les deux cas — mais l'un s'interrompt comme une prescription, l'autre presque jamais. »",
+  "alerte": "Ne pas rattacher la forclusion à l'article L. 218-2 : c'est le texte de la prescription."
+ },
+ "decheance": {
+  "cat": "Notion-pivot",
+  "titre": "La déchéance du terme",
+  "txt": [
+   "Elle rend immédiatement exigible la totalité du capital restant dû, sans attendre les échéances futures. Elle suppose un manquement du débiteur, une clause du contrat qui la prévoit et, sauf stipulation expresse et non équivoque, une mise en demeure préalable restée sans effet. Une clause qui en dispense peut être jugée abusive.",
+   "C'est la bascule de l'amiable vers le contentieux."
+  ],
+  "dire": "« C'est le moment où le dossier change de nature. Avant, vous relancez. Après, vous recouvrez. »",
+  "alerte": "Elle n'éteint pas la dette et ne suspend pas les intérêts : ce sont les deux mauvaises réponses de la question 6 du QCM bilan."
+ },
+ "titre": {
+  "cat": "Procédures de recouvrement",
+  "titre": "Le titre exécutoire",
+  "txt": [
+   "Le document qui autorise l'exécution forcée : jugement, acte notarié, ordonnance d'injonction de payer devenue définitive, titre délivré par un commissaire de justice au terme d'une procédure simplifiée.",
+   "Sans titre, aucune saisie n'est possible. Avec titre, plus besoin de repasser devant un juge."
+  ],
+  "dire": "« Le titre, c'est la clé. Tout le travail judiciaire consiste à l'obtenir, tout le reste consiste à l'exécuter. »"
+ },
+ "ijp": {
+  "cat": "Procédures de recouvrement",
+  "titre": "L'injonction de payer",
+  "txt": [
+   "Procédure rapide et non contradictoire : le créancier dépose une requête, le juge statue sur pièces sans entendre le débiteur, et rend une ordonnance.",
+   "Le débiteur peut ensuite former opposition dans le mois de la signification, ce qui ramène l'affaire devant le tribunal."
+  ],
+  "dire": "« Le débiteur n'est pas entendu au départ. Il se défend après, s'il le veut. »",
+  "alerte": "La requête n'interrompt pas la prescription : seule la signification de l'ordonnance le fait. C'est le piège le plus coûteux du métier."
+ },
+ "refere": {
+  "cat": "Procédures de recouvrement",
+  "titre": "Le référé-provision",
+  "txt": [
+   "Procédure rapide, sans condition d'urgence : le juge accorde une provision sur la créance dès lors que l'obligation n'est pas sérieusement contestable (art. 835 al. 2 et 873 al. 2 CPC).",
+   "S'il existe un vrai débat sur la dette, le juge refuse et renvoie au fond."
+  ],
+  "dire": "« Pas de contestation sérieuse, provision immédiate. Contestation sérieuse, on repart pour un procès complet. »"
+ },
+ "saisie_attribution": {
+  "cat": "Voies d'exécution",
+  "titre": "La saisie-attribution",
+  "txt": [
+   "Elle porte sur des sommes d'argent détenues par un tiers pour le compte du débiteur, typiquement son solde bancaire.",
+   "Son effet est attributif immédiat : les sommes sont attribuées au créancier dès l'acte, ce qui le protège d'un concours avec d'autres créanciers survenant ensuite."
+  ],
+  "dire": "« C'est la voie la plus efficace du métier. Elle prend l'argent là où il est, avant tout le monde. »"
+ },
+ "saisie_vente": {
+  "cat": "Voies d'exécution",
+  "titre": "La saisie-vente",
+  "txt": [
+   "Elle porte sur les biens meubles corporels du débiteur, qui sont saisis puis vendus aux enchères.",
+   "Certains biens sont insaisissables : ceux nécessaires à la vie courante et au travail du débiteur."
+  ],
+  "dire": "« Attribution, c'est la banque. Vente, c'est le mobilier. Ne les confondez jamais. »"
+ },
+ "saisie_remuneration": {
+  "cat": "Voies d'exécution",
+  "titre": "La saisie des rémunérations",
+  "txt": [
+   "Elle permet de prélever une part du salaire du débiteur, directement entre les mains de l'employeur. Depuis le 1er juillet 2025, elle est conduite par un commissaire de justice, sans audience préalable devant le juge.",
+   "Un barème de quotités saisissables protège le salarié, et une fraction correspondant au revenu de solidarité active reste toujours insaisissable."
+  ],
+  "dire": "« On ne prend jamais tout le salaire. Le barème protège un minimum vital. »"
+ },
+ "commissaire": {
+  "cat": "Acteurs",
+  "titre": "Le commissaire de justice",
+  "txt": [
+   "Officier ministériel né en 2022 de la fusion des huissiers de justice et des commissaires-priseurs judiciaires.",
+   "Il signifie les actes, procède aux mesures d'exécution et dresse des constats."
+  ],
+  "dire": "« Depuis 2022, on ne dit plus huissier. C'est un détail, mais il tombe dans le Memory. »"
+ },
+ "ficp": {
+  "cat": "Acteurs",
+  "titre": "Le FICP",
+  "txt": [
+   "Fichier des incidents de remboursement des crédits aux particuliers, tenu par la Banque de France.",
+   "L'inscription est déclenchée par des incidents caractérisés et consultée par les prêteurs avant tout octroi de crédit."
+  ],
+  "dire": "« Être fiché, c'est ne plus obtenir de crédit. C'est souvent le levier de discussion le plus réel avec un débiteur particulier. »"
+ },
+ "mandat_adhoc": {
+  "cat": "Procédures collectives",
+  "titre": "Le mandat ad hoc",
+  "txt": [
+   "Mesure préventive et confidentielle : le dirigeant demande au président du tribunal la désignation d'un mandataire pour l'aider à négocier avec ses principaux créanciers.",
+   "Aucune publicité, aucun effet sur les poursuites."
+  ],
+  "dire": "« Confidentiel veut dire que vous ne le verrez pas venir. Vous l'apprendrez si on vous appelle pour négocier. »"
+ },
+ "conciliation": {
+  "cat": "Procédures collectives",
+  "titre": "La conciliation",
+  "txt": [
+   "Procédure amiable ouverte au débiteur qui n'est pas en cessation des paiements, ou qui l'est depuis quarante-cinq jours au plus.",
+   "Un conciliateur cherche un accord avec les principaux créanciers ; l'accord peut être constaté ou homologué."
+  ],
+  "dire": "« Quarante-cinq jours : c'est le seul chiffre à retenir sur cette étape, et il tombe au QCM. »"
+ },
+ "sauvegarde": {
+  "cat": "Procédures collectives",
+  "titre": "La sauvegarde",
+  "txt": [
+   "Procédure ouverte au débiteur qui justifie de difficultés qu'il n'est pas en mesure de surmonter, mais qui n'est pas encore en cessation des paiements.",
+   "Elle entraîne l'arrêt des poursuites individuelles et l'obligation de déclarer sa créance."
+  ],
+  "dire": "« C'est la procédure du dirigeant prévoyant : il n'est pas encore en cessation des paiements, il anticipe. »"
+ },
+ "redressement": {
+  "cat": "Procédures collectives",
+  "titre": "Le redressement judiciaire",
+  "txt": [
+   "Ouvert lorsque le débiteur est en cessation des paiements mais que son redressement paraît possible. Une période d'observation permet de préparer un plan.",
+   "Poursuites individuelles suspendues, déclaration de créance obligatoire."
+  ],
+  "dire": "« À partir de là, vos voies d'exécution sont gelées. Tout se joue dans la déclaration de créance. »"
+ },
+ "liquidation": {
+  "cat": "Procédures collectives",
+  "titre": "La liquidation judiciaire",
+  "txt": [
+   "Ouverte lorsque le redressement est manifestement impossible. L'activité cesse, un liquidateur réalise l'actif et répartit le produit entre les créanciers selon leur rang.",
+   "C'est là que la différence entre chirographaire et titulaire d'une sûreté devient concrète."
+  ],
+  "dire": "« C'est le moment de vérité : ceux qui ont une sûreté récupèrent quelque chose, les autres presque jamais. »"
+ },
+ "cessation": {
+  "cat": "Procédures collectives",
+  "titre": "La cessation des paiements",
+  "txt": [
+   "L'impossibilité de faire face au passif exigible avec l'actif disponible. Ce n'est ni une faillite, ni un arrêt d'activité, ni une faute.",
+   "Le dirigeant doit la déclarer dans les quarante-cinq jours."
+  ],
+  "dire": "« Ce n'est pas ne plus avoir d'argent. C'est ne plus pouvoir payer ce qui est dû aujourd'hui avec ce dont on dispose aujourd'hui. »",
+  "alerte": "C'est la question 7 du QCM final, et les trois mauvaises réponses sont toutes plausibles. Insistez sur la définition exacte."
+ },
+ "arret_poursuites": {
+  "cat": "Effets du jugement d'ouverture",
+  "titre": "L'arrêt des poursuites individuelles",
+  "txt": [
+   "À compter du jugement d'ouverture, toutes les actions en paiement et toutes les voies d'exécution sont suspendues.",
+   "Une saisie-attribution pratiquée avant le jugement reste acquise grâce à son effet attributif immédiat, sauf si elle tombe en période suspecte, après la date de cessation des paiements, et que le créancier connaissait cette cessation : elle peut alors être annulée. Une saisie-vente non menée à terme est arrêtée. Toute saisie postérieure au jugement est interdite."
+  ],
+  "dire": "« C'est pour ça que la chronologie du dossier 2026-118 compte : un jour d'écart change tout. »"
+ },
+ "declaration": {
+  "cat": "Effets du jugement d'ouverture",
+  "titre": "La déclaration de créance",
+  "txt": [
+   "Le créancier doit déclarer sa créance au mandataire ou au liquidateur dans les deux mois de la publication du jugement d'ouverture au BODACC.",
+   "Quatre mois pour les créanciers domiciliés hors de France métropolitaine. Passé ce délai, la créance est écartée des répartitions, sauf relevé de forclusion demandé au juge-commissaire dans les six mois."
+  ],
+  "dire": "« Deux mois à compter du BODACC, pas du jugement. C'est la question 9 du QCM bilan. »"
+ },
+ "bodacc": {
+  "cat": "Outils du métier",
+  "titre": "Le BODACC",
+  "txt": [
+   "Bulletin officiel des annonces civiles et commerciales. Toutes les ouvertures de procédure collective y sont publiées.",
+   "C'est l'outil de veille quotidien du chargé de recouvrement : il déclenche le compte à rebours de la déclaration de créance."
+  ],
+  "dire": "« Si vous ne surveillez qu'une seule source, c'est celle-là. »"
+ },
+ "credit_conso": {
+  "cat": "Les contrats",
+  "titre": "Le crédit à la consommation",
+  "txt": [
+   "Tout crédit consenti par un professionnel à un consommateur, jusqu'à 100 000 €, à l'exclusion des crédits immobiliers. Depuis le 20 novembre 2026, il n'y a plus de montant plancher : les petits crédits sont couverts.",
+   "Un crédit conclu avant cette date reste soumis aux règles en vigueur à sa conclusion (alors entre 200 € et 75 000 €)."
+  ],
+  "dire": "« Cent mille euros, et plus de plancher depuis le 20 novembre 2026. Si vous entendez encore 75 000, c'est l'ancien droit. »"
+ },
+ "taeg": {
+  "cat": "Les contrats",
+  "titre": "Le TAEG",
+  "txt": [
+   "Taux annuel effectif global : le coût total du crédit, exprimé en pourcentage annuel. Il intègre les intérêts, les frais et les assurances obligatoires.",
+   "Une erreur de TAEG peut entraîner la déchéance du droit aux intérêts pour le prêteur."
+  ],
+  "dire": "« C'est le premier levier de contestation de votre débiteur. Sachez le trouver en trente secondes sur n'importe quel contrat. »"
+ },
+ "retractation": {
+  "cat": "Les contrats",
+  "titre": "Le droit de rétractation",
+  "txt": [
+   "Quatorze jours calendaires à compter de l'acceptation de l'offre, sans motif ni pénalité.",
+   "Le délai est d'ordre public : aucune clause ne peut le réduire."
+  ],
+  "dire": "« Quatorze jours, pas quatorze jours ouvrés. »"
+ },
+ "assurance_emprunteur": {
+  "cat": "Les contrats",
+  "titre": "L'assurance emprunteur",
+  "txt": [
+   "Souvent exigée par le prêteur, elle couvre le décès et l'invalidité. Elle entre dans le calcul du TAEG lorsqu'elle est obligatoire.",
+   "À ne pas confondre : la résiliation à tout moment issue de la loi Lemoine de 2022 concerne l'assurance des crédits immobiliers."
+  ],
+  "dire": "« Elle protège le prêteur autant que l'emprunteur : en cas de décès, c'est elle qui solde le crédit. »"
+ },
+ "decouvert_autorise": {
+  "cat": "Les contrats",
+  "titre": "Le découvert autorisé",
+  "txt": [
+   "Prévu par une convention : plafond convenu, taux déterminé, révocable avec un préavis raisonnable.",
+   "Consenti à un consommateur, il relève du crédit à la consommation dès son octroi : depuis le 20 novembre 2026, la distinction selon que le découvert dure plus ou moins de trois mois a disparu."
+  ],
+  "dire": "« Si quelqu'un vous parle encore de la règle des trois mois, c'est l'ancien droit. »"
+ },
+ "decouvert_non_autorise": {
+  "cat": "Les contrats",
+  "titre": "Le dépassement non autorisé",
+  "txt": [
+   "Une simple tolérance de la banque, révocable à tout moment. Il génère des agios et des commissions d'intervention.",
+   "Répété, il peut être invoqué par le débiteur contre la banque : pour un particulier, sur le terrain du devoir de mise en garde. Pour une entreprise en procédure collective, la responsabilité du créancier est limitée à la fraude, à l'immixtion caractérisée ou aux garanties disproportionnées (art. L. 650-1 C. com.)."
+  ],
+  "dire": "« La banque qui laisse filer un découvert pendant des mois prend un risque. C'est un argument de défense qu'on vous opposera. »"
+ },
+ "commission": {
+  "cat": "Les contrats",
+  "titre": "La commission d'intervention",
+  "txt": [
+   "Un frais forfaitaire facturé par la banque pour le traitement d'une opération présentée au-delà du découvert autorisé.",
+   "Elle est plafonnée à 8 € par opération et 80 € par mois."
+  ],
+  "dire": "« Huit et quatre-vingts. Ne la confondez pas avec les agios, qui sont des intérêts. »"
+ },
+ "agios": {
+  "cat": "Les contrats",
+  "titre": "Les agios",
+  "txt": [
+   "Les intérêts débiteurs calculés sur le montant et la durée du découvert. Ils se calculent au jour le jour.",
+   "Rien à voir avec la commission d'intervention, qui est un frais fixe par opération."
+  ],
+  "dire": "« Les agios se calculent, la commission se compte. »"
+ },
+ "loa": {
+  "cat": "Les contrats",
+  "titre": "La LOA",
+  "txt": [
+   "Location avec option d'achat : un bail assorti d'une option d'achat. Consentie à un consommateur, elle est assimilée à un crédit à la consommation ; consentie à un professionnel pour son activité, non. Le bailleur reste propriétaire jusqu'à la levée éventuelle de l'option.",
+   "En cas d'impayé, le créancier réclame les loyers ET la restitution du véhicule, puisqu'il en est toujours propriétaire."
+  ],
+  "dire": "« Demandez au groupe : combien de vos clients se croient propriétaires de leur voiture en LOA ? »"
+ },
+ "lld": {
+  "cat": "Les contrats",
+  "titre": "La LLD",
+  "txt": [
+   "Location longue durée : un bail pur, sans option d'achat. La restitution du véhicule en fin de contrat est obligatoire.",
+   "Elle échappe au régime du crédit à la consommation et inclut souvent l'entretien et l'assurance."
+  ],
+  "dire": "« Un seul critère de distinction avec la LOA : l'option d'achat. Elle existe en LOA, elle n'existe pas en LLD. »"
+ },
+ "option": {
+  "cat": "Les contrats",
+  "titre": "L'option d'achat",
+  "txt": [
+   "La faculté, offerte au locataire en fin de LOA, d'acheter le véhicule pour une valeur résiduelle fixée au contrat.",
+   "Tant qu'elle n'est pas levée, le locataire n'est pas propriétaire."
+  ],
+  "dire": "« C'est le seul critère qui sépare la LOA de la LLD, et c'est la question 9 du QCM final. »"
+ },
+ "sur_personnelle": {
+  "cat": "Familles de sûretés",
+  "titre": "Les sûretés personnelles",
+  "txt": [
+   "On ajoute un débiteur : une caution, un garant, une société mère. Le créancier dispose alors de deux patrimoines au lieu d'un.",
+   "Leur efficacité est limitée si le garant tombe lui-même en difficulté."
+  ],
+  "dire": "« Une sûreté personnelle, c'est un débiteur de plus. Si lui non plus n'a rien, vous n'avez rien. »"
+ },
+ "sur_reelle": {
+  "cat": "Familles de sûretés",
+  "titre": "Les sûretés réelles",
+  "txt": [
+   "On affecte un bien à la garantie de la dette. Le créancier obtient un droit de préférence, et souvent un droit de suite.",
+   "En procédure collective, elles protègent bien mieux que les sûretés personnelles."
+  ],
+  "dire": "« Un bien affecté ne disparaît pas quand le débiteur fait faillite. »"
+ },
+ "cautionnement": {
+  "cat": "Sûreté personnelle",
+  "titre": "Le cautionnement",
+  "txt": [
+   "La caution s'engage à payer la dette d'autrui si le débiteur ne le fait pas. C'est la sûreté personnelle la plus répandue.",
+   "Elle est très encadrée lorsque la caution est une personne physique et le créancier un professionnel."
+  ],
+  "dire": "« C'est la garantie du dirigeant qui met son patrimoine derrière celui de sa société. »"
+ },
+ "accessoriete": {
+  "cat": "Cautionnement",
+  "titre": "L'accessoriété",
+  "txt": [
+   "Le cautionnement suit le sort de la dette principale : il s'éteint avec elle, et la caution peut opposer au créancier les exceptions du débiteur principal.",
+   "Si la dette est prescrite ou nulle, l'engagement de la caution tombe avec elle."
+  ],
+  "dire": "« Attaquez la dette, vous attaquez la caution. C'est la clé de toute la matière. »"
+ },
+ "discussion": {
+  "cat": "Cautionnement",
+  "titre": "Le bénéfice de discussion",
+  "txt": [
+   "Il permet à la caution simple d'exiger que le créancier saisisse d'abord les biens du débiteur principal avant de la poursuivre.",
+   "La caution solidaire y renonce."
+  ],
+  "dire": "« Discussion : poursuivez d'abord le débiteur. »"
+ },
+ "division": {
+  "cat": "Cautionnement",
+  "titre": "Le bénéfice de division",
+  "txt": [
+   "Lorsqu'il y a plusieurs cautions, il permet à chacune d'exiger que le créancier divise sa poursuite entre elles.",
+   "La caution solidaire y renonce également."
+  ],
+  "dire": "« Division : poursuivez chaque caution pour sa part. »",
+  "alerte": "Ne confondez pas discussion et division. C'est le piège de la question 11 du QCM final."
+ },
+ "proportionnalite": {
+  "cat": "Cautionnement",
+  "titre": "La proportionnalité",
+  "txt": [
+   "L'engagement d'une caution personne physique envers un créancier professionnel doit être proportionné à ses revenus et à son patrimoine.",
+   "Pour un cautionnement conclu depuis le 1er janvier 2022, un engagement manifestement disproportionné est réduit à la mesure de ce que la caution pouvait supporter (art. 2300 C. civ.). Avant 2022, la caution était entièrement déchargée."
+  ],
+  "dire": "« Un smicard qui cautionne trois cent mille euros ne paiera jamais trois cent mille euros. »"
+ },
+ "mention": {
+  "cat": "Cautionnement",
+  "titre": "La mention manuscrite",
+  "txt": [
+   "Toute personne physique qui se porte caution, quel que soit le créancier, doit apposer elle-même une mention exprimant la nature et la portée de son engagement, à peine de nullité (art. 2297 C. civ.). Elle n'a plus à être manuscrite : elle peut être électronique.",
+   "C'est le premier point que vérifiera l'avocat de la caution."
+  ],
+  "dire": "« Pas de mention, pas de cautionnement. Vérifiez-la avant d'engager quoi que ce soit. »"
+ },
+ "information": {
+  "cat": "Cautionnement",
+  "titre": "L'information annuelle",
+  "txt": [
+   "Le créancier professionnel doit informer chaque année la caution personne physique du montant restant dû.",
+   "Le manquement est sanctionné par la déchéance des intérêts échus depuis la précédente information."
+  ],
+  "dire": "« Un oubli d'information annuelle peut coûter plusieurs années d'intérêts. C'est un oubli fréquent. »"
+ },
+ "recours_caution": {
+  "cat": "Cautionnement",
+  "titre": "Les recours de la caution",
+  "txt": [
+   "La caution qui a payé dispose de deux recours contre le débiteur : le recours personnel, fondé sur son propre paiement, et le recours subrogatoire, qui lui transmet les droits du créancier.",
+   "Elle récupère notamment les sûretés dont bénéficiait le créancier."
+  ],
+  "dire": "« Payer ne l'appauvrit pas définitivement : elle prend votre place contre le débiteur. »"
+ },
+ "garantie_autonome": {
+  "cat": "Sûreté personnelle",
+  "titre": "La garantie autonome",
+  "txt": [
+   "Le garant s'engage à payer une somme déterminée, indépendamment du contrat principal. Contrairement au cautionnement, elle n'est pas accessoire.",
+   "Le garant ne peut donc pas opposer les exceptions tirées de la dette garantie."
+  ],
+  "dire": "« C'est un cautionnement sans les défenses. Beaucoup plus dur pour le garant, beaucoup plus sûr pour vous. »"
+ },
+ "lettre_intention": {
+  "cat": "Sûreté personnelle",
+  "titre": "La lettre d'intention",
+  "txt": [
+   "L'engagement d'une société mère de soutenir sa filiale. Sa portée dépend de sa rédaction : simple obligation de moyens, ou véritable obligation de résultat.",
+   "C'est cette rédaction qui décide si vous avez une garantie ou une déclaration d'intention."
+  ],
+  "dire": "« Tout est dans les mots employés. Faites-la lire avant de compter dessus. »"
+ },
+ "mobilieres": {
+  "cat": "Famille de sûretés",
+  "titre": "Les sûretés mobilières",
+  "txt": [
+   "Elles portent sur des biens meubles : stock, matériel, véhicule, créance, fonds de commerce, portefeuille de titres.",
+   "Plus souples et moins coûteuses que les sûretés immobilières, mais leur assiette peut disparaître."
+  ],
+  "dire": "« Un bien meuble, ça bouge. C'est toute la fragilité de ces sûretés. »"
+ },
+ "immobilieres": {
+  "cat": "Famille de sûretés",
+  "titre": "Les sûretés immobilières",
+  "txt": [
+   "Elles portent sur un immeuble. L'assiette ne peut ni disparaître ni être déplacée, et la publicité foncière rend la sûreté opposable à tous.",
+   "En contrepartie, elles supposent un acte notarié et des frais."
+  ],
+  "dire": "« Un immeuble ne s'évapore pas. C'est pour ça que c'est la garantie reine. »"
+ },
+ "gage": {
+  "cat": "Sûreté mobilière",
+  "titre": "Le gage",
+  "txt": [
+   "Le débiteur affecte un bien meuble corporel à la garantie de sa dette.",
+   "Avec dépossession, le bien est remis au créancier. Sans dépossession, le débiteur continue à l'utiliser et l'opposabilité vient de l'inscription au registre."
+  ],
+  "dire": "« Sans dépossession, le débiteur garde son outil de travail et continue à produire. »"
+ },
+ "nant_creances": {
+  "cat": "Sûreté mobilière",
+  "titre": "Le nantissement de créances",
+  "txt": [
+   "Le débiteur affecte en garantie une créance qu'il détient sur un tiers : une facture client, un loyer, un compte-titres.",
+   "Notifié au tiers, celui-ci ne peut plus payer qu'entre les mains du créancier nanti."
+  ],
+  "dire": "« Vous ne prenez pas un bien, vous prenez la créance que votre débiteur a sur quelqu'un d'autre. »"
+ },
+ "nant_fonds": {
+  "cat": "Sûreté mobilière",
+  "titre": "Le nantissement de fonds de commerce",
+  "txt": [
+   "Il porte sur la clientèle, l'enseigne, le droit au bail et le matériel. Il est inscrit au greffe du tribunal de commerce.",
+   "Les marchandises sont exclues de son assiette."
+  ],
+  "dire": "« C'est la garantie classique du financement de reprise d'un commerce. »"
+ },
+ "reserve": {
+  "cat": "Sûreté mobilière",
+  "titre": "La clause de réserve de propriété",
+  "txt": [
+   "Le vendeur reste propriétaire du bien jusqu'au paiement intégral du prix. C'est la propriété elle-même qui sert de sûreté.",
+   "En procédure collective, le vendeur impayé peut revendiquer son bien au lieu de se ranger parmi les créanciers, à trois conditions : une clause écrite au plus tard à la livraison, un bien qui existe encore en nature, une revendication dans les 3 mois de la publication du jugement d'ouverture."
+  ],
+  "dire": "« C'est la seule sûreté qui vous permette de reprendre votre bien au lieu d'attendre un dividende. »",
+  "alerte": "C'est la réponse au dossier 2026-118 : la clause qui manquait au bon de commande de DUPONT. Ne la donnez pas trop tôt."
+ },
+ "fiducie": {
+  "cat": "Sûreté mobilière",
+  "titre": "La fiducie-sûreté",
+  "txt": [
+   "Le débiteur transfère un bien dans un patrimoine fiduciaire distinct, géré par un fiduciaire, jusqu'au remboursement.",
+   "La sûreté la plus efficace du droit français, parce que le bien sort du patrimoine du débiteur. Aussi la plus lourde et la plus coûteuse."
+  ],
+  "dire": "« Très puissante, très rare. Citez-la, ne vous y attardez pas. »"
+ },
+ "hyp_conv": {
+  "cat": "Sûreté immobilière",
+  "titre": "L'hypothèque conventionnelle",
+  "txt": [
+   "Elle naît d'un contrat. Elle exige un acte notarié et une inscription au service de la publicité foncière pour être opposable aux tiers.",
+   "Le débiteur conserve son bien et continue d'y vivre ou de le louer."
+  ],
+  "dire": "« Personne ne perd sa maison le jour où il l'hypothèque. C'est ce qui rend cette garantie acceptable. »"
+ },
+ "hyp_legale": {
+  "cat": "Sûreté immobilière",
+  "titre": "L'hypothèque légale spéciale",
+  "txt": [
+   "Attachée par la loi à certaines créances liées à un immeuble : vendeur, prêteur de deniers, copartageant, syndicat de copropriétaires, architectes et entrepreneurs (art. 2402 C. civ.). Le Trésor et les époux bénéficient, eux, d'hypothèques légales générales.",
+   "Elle remplace les anciens privilèges immobiliers spéciaux, supprimés au 1er janvier 2022."
+  ],
+  "dire": "« Certains créanciers n'ont pas besoin de la demander : la loi la leur donne. »"
+ },
+ "hyp_jud": {
+  "cat": "Sûreté immobilière",
+  "titre": "L'hypothèque judiciaire conservatoire",
+  "txt": [
+   "Le créancier sans titre demande au juge de l'exécution l'autorisation d'inscrire une hypothèque sur un immeuble du débiteur.",
+   "Elle gèle la situation le temps d'obtenir le titre et prend rang à la date de son inscription provisoire."
+  ],
+  "dire": "« C'est l'outil du créancier pressé : vous bloquez l'immeuble avant d'avoir gagné votre procès. »"
+ },
+ "hyp_preteur": {
+  "cat": "Sûreté immobilière",
+  "titre": "L'hypothèque légale spéciale du prêteur de deniers",
+  "txt": [
+   "Elle garantit le prêteur qui a financé l'acquisition d'un immeuble. Elle remplace le privilège de prêteur de deniers, supprimé par l'ordonnance du 15 septembre 2021, en vigueur au 1er janvier 2022.",
+   "Différence de rang : elle prend rang à la date de son inscription, et non plus rétroactivement au jour de la vente. Les privilèges inscrits avant restent valables."
+  ],
+  "dire": "« Le PPD n'existe plus. Si un stagiaire l'emploie, c'est le bon moment pour dire que la matière a bougé en 2022. »",
+  "alerte": "Le corrigé papier de l'exercice 5, scénario 2, mentionne encore le privilège de prêteur de deniers. À corriger avant impression."
+ },
+ "preference": {
+  "cat": "Effet des sûretés réelles",
+  "titre": "Le droit de préférence",
+  "txt": [
+   "Le titulaire d'une sûreté réelle est payé avant les autres sur le prix du bien grevé. Les chirographaires se partagent ce qui reste."
+  ],
+  "dire": "« Sans sûreté, vous êtes dans la file d'attente. Avec, vous passez devant. »"
+ },
+ "suite": {
+  "cat": "Effet des sûretés réelles",
+  "titre": "Le droit de suite",
+  "txt": [
+   "La sûreté suit le bien en quelques mains qu'il passe. Si le débiteur vend l'immeuble hypothéqué, le créancier conserve son droit sur le bien vendu."
+  ],
+  "dire": "« Le bien peut changer de propriétaire, votre garantie reste accrochée dessus. »"
+ },
+ "nantissement_titres": {
+  "cat": "Sûreté mobilière",
+  "titre": "Le nantissement de compte-titres",
+  "txt": [
+   "Il porte sur un portefeuille de valeurs mobilières. Les actifs sont liquides, ce qui permet une réalisation rapide.",
+   "C'est la réponse attendue au scénario 5 de l'exercice sur les sûretés."
+  ],
+  "dire": "« Des actions cotées se vendent en une journée. C'est ce qui fait la valeur de cette garantie. »"
+ },
+ "sarl": {
+  "cat": "Forme sociale",
+  "titre": "La SARL et l'EURL",
+  "txt": [
+   "Responsabilité limitée aux apports. L'EURL en est la version à associé unique.",
+   "Le fonctionnement est largement fixé par la loi, ce qui la rend prévisible mais peu modulable. Elle est dirigée par un ou plusieurs gérants."
+  ],
+  "dire": "« C'est la forme de la PME familiale : cadre imposé, risque limité. »"
+ },
+ "sas": {
+  "cat": "Forme sociale",
+  "titre": "La SAS et la SASU",
+  "txt": [
+   "Responsabilité limitée aux apports et très grande liberté statutaire : les associés organisent presque tout comme ils le souhaitent.",
+   "Elle doit avoir un président, son représentant légal. La SASU en est la version à associé unique."
+  ],
+  "dire": "« Tout est dans les statuts. Quand vous recouvrez contre une SAS, lisez-les. »"
+ },
+ "sa": {
+  "cat": "Forme sociale",
+  "titre": "La société anonyme",
+  "txt": [
+   "Forme des grandes entreprises et des sociétés cotées. Capital minimum de 37 000 €.",
+   "Fonctionnement très encadré : commissaire aux comptes, conseil d'administration ou directoire et conseil de surveillance."
+  ],
+  "dire": "« C'est la seule forme du tableau qui impose un capital minimum. C'est le chiffre à retenir. »"
+ },
+ "snc": {
+  "cat": "Forme sociale",
+  "titre": "La société en nom collectif",
+  "txt": [
+   "Les associés répondent indéfiniment et solidairement des dettes sociales, sur leur patrimoine personnel, et ont tous la qualité de commerçant.",
+   "Après une mise en demeure de la société par acte extrajudiciaire restée sans effet pendant huit jours, le créancier peut poursuivre directement un associé (art. L. 221-1 et R. 221-10 C. com.)."
+  ],
+  "dire": "« Face à une SNC, vous avez autant de débiteurs que d'associés. C'est le seul cas où la forme sociale joue en votre faveur. »"
+ },
+ "capital": {
+  "cat": "Critère",
+  "titre": "Le capital minimum",
+  "txt": [
+   "Sauf pour la SA, la loi n'impose plus de capital minimum : une SARL ou une SAS peut se constituer avec un euro.",
+   "Un capital élevé n'est donc ni une garantie de solvabilité, ni un indicateur fiable."
+  ],
+  "dire": "« Un capital d'un euro est parfaitement légal. Ne lisez jamais le capital comme un signe de santé financière. »"
+ },
+ "responsabilite": {
+  "cat": "Critère",
+  "titre": "La responsabilité des associés",
+  "txt": [
+   "La ligne la plus importante du tableau pour votre métier : elle détermine qui vous pouvez poursuivre.",
+   "Limitée, vous n'agissez que contre la société. Illimitée et solidaire, chaque associé répond de la totalité sur son patrimoine personnel."
+  ],
+  "dire": "« Cette ligne répond à une seule question : à qui je réclame l'argent ? »"
+ },
+ "limitee": {
+  "cat": "Critère",
+  "titre": "La responsabilité limitée",
+  "txt": [
+   "L'associé ne perd au maximum que ce qu'il a apporté. Les créanciers n'ont aucun droit sur son patrimoine personnel.",
+   "Atteindre le dirigeant suppose soit qu'il se soit porté caution, le cas le plus fréquent en recouvrement, soit une faute de gestion ayant contribué à l'insuffisance d'actif, action réservée au liquidateur et au ministère public."
+  ],
+  "dire": "« La société fait écran. Pour le percer, il faut une faute, et ce n'est pas vous qui agissez. »"
+ },
+ "illimitee": {
+  "cat": "Critère",
+  "titre": "La responsabilité illimitée et solidaire",
+  "txt": [
+   "Chaque associé peut être poursuivi pour la totalité de la dette sociale, sur ses biens personnels. Celui qui paie se retourne ensuite contre les autres.",
+   "Le créancier doit d'abord avoir vainement mis en demeure la société."
+  ],
+  "dire": "« Solidaire veut dire : je prends celui qui a les moyens, et il se débrouille avec ses associés. »"
+ },
+ "liberte": {
+  "cat": "Critère",
+  "titre": "La liberté statutaire",
+  "txt": [
+   "Ce que les associés peuvent décider eux-mêmes plutôt que de subir la loi : majorités, pouvoirs du dirigeant, entrée et sortie des associés.",
+   "Concrètement, cela change qui a le pouvoir d'engager la société."
+  ],
+  "dire": "« Plus la liberté est grande, plus il faut lire les statuts avant d'agir. »"
+ },
+ "regime_fiscal": {
+  "cat": "Critère",
+  "titre": "Impôt sur les sociétés ou sur le revenu",
+  "txt": [
+   "À l'IS, la société paie l'impôt sur son bénéfice. À l'IR, le bénéfice est imposé entre les mains des associés.",
+   "Ce sont des régimes par défaut, et des options existent dans les deux sens."
+  ],
+  "dire": "« Cette ligne ne change rien à votre recouvrement. »",
+  "alerte": "Ne vous laissez pas entraîner sur les options fiscales. Renvoyez au comptable du débiteur."
+ },
+ "ei": {
+  "cat": "Statut particulier",
+  "titre": "L'entrepreneur individuel",
+  "txt": [
+   "Depuis le 15 mai 2022, un statut unique s'applique : le patrimoine professionnel est séparé de plein droit du patrimoine personnel, sans démarche.",
+   "Les créanciers professionnels n'ont de droits que sur le patrimoine professionnel. L'EIRL n'est plus ouverte aux nouvelles créations."
+  ],
+  "dire": "« Un entrepreneur individuel n'est plus responsable sur sa maison. C'est récent, et c'est au QCM final. »"
+ },
+ "insuffisance": {
+  "cat": "Responsabilité des dirigeants",
+  "titre": "L'action en insuffisance d'actif",
+  "txt": [
+   "En liquidation, le liquidateur peut agir contre les dirigeants dont les fautes de gestion ont contribué à l'insuffisance d'actif. La condamnation porte sur leur patrimoine personnel.",
+   "C'est l'action la plus fréquente contre les dirigeants."
+  ],
+  "dire": "« L'action appartient au liquidateur, pas à vous. Vous pouvez la solliciter, vous ne pouvez pas l'exercer. »",
+  "alerte": "C'est le piège de la question 14 du QCM final."
+ },
+ "faillite_perso": {
+  "cat": "Responsabilité des dirigeants",
+  "titre": "La faillite personnelle",
+  "txt": [
+   "Une sanction professionnelle, non pécuniaire : interdiction de gérer, diriger ou contrôler une entreprise, pour une durée pouvant aller jusqu'à quinze ans.",
+   "Elle suppose des fautes graves, distinctes de la simple mauvaise gestion."
+  ],
+  "dire": "« Ce n'est pas une condamnation à payer. C'est une interdiction d'exercer. »"
+ },
+ "obligation_dettes": {
+  "cat": "Responsabilité des dirigeants",
+  "titre": "L'obligation aux dettes sociales",
+  "txt": [
+   "Spécifique à la société en nom collectif : les associés sont tenus indéfiniment et solidairement.",
+   "Le créancier agit directement contre l'associé après mise en demeure de la société, sans attendre de procédure collective."
+  ],
+  "dire": "« Pas besoin de faute, pas besoin de liquidation. C'est la seule voie directe du tableau. »"
+ },
+ "extension": {
+  "cat": "Responsabilité des dirigeants",
+  "titre": "L'extension de procédure",
+  "txt": [
+   "Lorsqu'il y a confusion des patrimoines entre la société et son dirigeant, ou fictivité de la société, la procédure collective peut être étendue au dirigeant.",
+   "Comptes bancaires mélangés, flux financiers anormaux, absence de vie sociale réelle sont les indices classiques."
+  ],
+  "dire": "« Quand le dirigeant traite la caisse de la société comme la sienne, la procédure vient le chercher. »"
+ }
+};
+const DON = {"quizJur": [{"e": "Litige entre deux commerçants sur une facture impayée", "o": "J", "j": "tc", "r": "Tribunal de commerce", "just": "Litige entre commerçants relatif à un acte de commerce. Dans les douze ressorts expérimentaux, c'est le tribunal des activités économiques."}, {"e": "Licenciement contesté par un salarié", "o": "J", "j": "cph", "r": "Conseil de prud'hommes", "just": "Tout litige individuel né du contrat de travail relève du conseil de prud'hommes."}, {"e": "Vol à l'étalage dans un supermarché", "o": "J", "j": "cor", "r": "Tribunal correctionnel", "just": "Le vol est un délit : il est jugé par le tribunal correctionnel, formation pénale du tribunal judiciaire."}, {"e": "Litige entre un locataire et son bailleur particulier", "o": "J", "j": "tj", "r": "Tribunal judiciaire — juge des contentieux de la protection", "just": "Les baux d'habitation relèvent du juge des contentieux de la protection, au sein du tribunal judiciaire."}, {"e": "Recours d'un administré contre une décision de la mairie", "o": "A", "j": "ta", "r": "Tribunal administratif", "just": "Le recours contre la décision d'une autorité administrative relève de l'ordre administratif."}, {"e": "Procédure collective d'une SAS", "o": "J", "j": "tc", "r": "Tribunal de commerce", "just": "L'ouverture d'une procédure collective visant une société commerciale relève du tribunal de commerce (tribunal des activités économiques dans les ressorts expérimentaux)."}, {"e": "Litige sur une succession entre héritiers", "o": "J", "j": "tj", "r": "Tribunal judiciaire", "just": "Les litiges successoraux relèvent du tribunal judiciaire, en matière civile."}, {"e": "Cassation d'un arrêt de cour d'appel", "o": "J", "j": "cas", "r": "Cour de cassation", "just": "Le pourvoi contre un arrêt de cour d'appel est porté devant la Cour de cassation."}, {"e": "Conflit de compétence entre tribunal judiciaire et tribunal administratif", "o": null, "j": "tdc", "r": "Tribunal des conflits", "just": "Juridiction paritaire qui n'appartient à aucun des deux ordres. Les deux réponses de l'étape 1 sont acceptées."}, {"e": "Recours pour excès de pouvoir contre un décret", "o": "A", "j": "ce", "r": "Conseil d'État", "just": "Le Conseil d'État est juge de premier et dernier ressort pour les actes réglementaires nationaux."}], "memory": [["Créance", "Droit d'exiger d'une autre personne le paiement d'une somme d'argent"], ["Débiteur", "Personne tenue d'exécuter une obligation envers un créancier"], ["Prescription", "Extinction d'un droit par non-exercice prolongé — 5 ans en droit commun"], ["Forclusion", "Perte du droit d'agir par écoulement d'un délai préfix — 2 ans en crédit conso"], ["Déchéance du terme", "Exigibilité anticipée de toute la dette à la suite d'un défaut"], ["Solidarité passive", "Plusieurs débiteurs tenus chacun pour le tout"], ["Cession de créance", "Transfert d'une créance à un tiers, opposable après notification"], ["Titre exécutoire", "Document permettant l'exécution forcée"], ["Injonction de payer", "Procédure non contradictoire pour créance certaine, liquide, exigible"], ["Commissaire de justice", "Officier ministériel issu de la fusion de 2022"]], "justePrix": [{"q": "Combien d'années pour la prescription de droit commun ?", "r": "5 ans", "piege": "On répond souvent 2, par confusion avec le crédit conso."}, {"q": "Combien d'années pour la forclusion en crédit à la consommation ?", "r": "2 ans", "piege": "On répond souvent 5. C'est la confusion inverse."}, {"q": "Combien de mois pour déclarer sa créance après la publication au BODACC ?", "r": "2 mois", "piege": "On compte souvent à partir du jugement, pas de la publication."}, {"q": "Combien de jours de cessation des paiements au maximum pour ouvrir une conciliation ?", "r": "45 jours", "piege": "On dit souvent 30."}, {"q": "Depuis le 20 novembre 2026, jusqu'à quel montant un crédit relève-t-il du crédit à la consommation ?", "r": "100 000 €", "piege": "On répond encore 75 000 €, l'ancien plafond. Et il n'y a plus de plancher de 200 €."}, {"q": "Quel est le plafond mensuel des commissions d'intervention ?", "r": "80 € par mois", "piege": "8 € par opération, à ne pas confondre."}, {"q": "En combien de jours le créancier doit-il dénoncer une saisie-attribution au débiteur ?", "r": "8 jours", "piege": "On confond avec le mois dont dispose le débiteur pour contester."}, {"q": "Quel est le capital minimum d'une société anonyme ?", "r": "37 000 €", "piege": "Aucun minimum légal pour la SARL, la SAS ou la SNC : 1 € suffit."}], "qcmBilan": [{"e": "Les affaires pénales sont jugées par les juridictions de l'ordre :", "o": ["administratif", "judiciaire", "constitutionnel", "européen"], "b": 1, "just": "Le tribunal de police, le tribunal correctionnel et la cour d'assises appartiennent à l'ordre judiciaire, sous le contrôle de la Cour de cassation."}, {"e": "La hiérarchie des normes place au sommet :", "o": ["la loi", "le règlement", "la Constitution", "les traités"], "b": 2, "just": "Dans l'ordre interne, la Constitution et le bloc de constitutionnalité se situent au sommet de la pyramide."}, {"e": "Les litiges entre commerçants relèvent :", "o": ["du tribunal judiciaire", "du tribunal de commerce", "du conseil de prud'hommes", "du tribunal administratif"], "b": 1, "just": "Les litiges entre commerçants relatifs à des actes de commerce relèvent du tribunal de commerce."}, {"e": "Le délai de prescription de droit commun est de :", "o": ["2 ans", "5 ans", "10 ans", "30 ans"], "b": 1, "just": "La prescription extinctive de droit commun en matière civile est de 5 ans (art. 2224 du Code civil)."}, {"e": "La forclusion en crédit à la consommation est de :", "o": ["1 an", "2 ans", "5 ans", "10 ans"], "b": 1, "just": "L'action du prêteur doit être engagée dans les 2 ans de l'événement qui lui a donné naissance. C'est un délai préfix."}, {"e": "La déchéance du terme entraîne :", "o": ["l'extinction de la dette", "le report des échéances", "l'exigibilité immédiate du capital restant dû", "la suspension des intérêts"], "b": 2, "just": "Elle rend immédiatement exigible la totalité du capital restant dû, sans attendre les échéances futures."}, {"e": "Le créancier chirographaire est :", "o": ["un créancier privilégié", "un créancier sans sûreté particulière", "un créancier hypothécaire", "un créancier solidaire"], "b": 1, "just": "Il ne dispose d'aucune sûreté : il est payé après les créanciers privilégiés, sur l'actif restant."}, {"e": "L'injonction de payer est une procédure :", "o": ["contradictoire", "non contradictoire", "collective", "pénale"], "b": 1, "just": "Elle est rendue sur requête, sans que le débiteur soit entendu. Celui-ci peut ensuite former opposition."}, {"e": "Le délai de déclaration de créance en procédure collective est de :", "o": ["1 mois après le jugement d'ouverture", "2 mois après publication au BODACC", "6 mois", "1 an"], "b": 1, "just": "2 mois à compter de la publication du jugement d'ouverture au BODACC, 4 mois pour les créanciers hors de France métropolitaine."}, {"e": "La conciliation est ouverte au débiteur :", "o": ["en cessation des paiements depuis moins de 45 jours", "sans aucune difficulté", "déjà en liquidation", "en cessation des paiements depuis plus de 6 mois"], "b": 0, "just": "Elle est ouverte au débiteur qui n'est pas en cessation des paiements, ou qui l'est depuis 45 jours au plus."}], "chasse": [{"lib": "Extrait 1 — crédit renouvelable « Réserve Plus »"}, {"lib": "Extrait 2 — fiche d'information européenne, prêt personnel"}, {"lib": "Extrait 3 — crédit affecté, cuisine équipée"}], "duel": [{"e": "En LOA, le locataire devient propriétaire du véhicule dès la signature.", "b": 1, "just": "Faux. Le bailleur reste propriétaire jusqu'à la levée éventuelle de l'option d'achat."}, {"e": "La LLD ne comporte aucune option d'achat.", "b": 0, "just": "Vrai. C'est le critère unique de distinction avec la LOA."}, {"e": "En LOA impayée, le créancier peut réclamer les loyers et la restitution du véhicule.", "b": 0, "just": "Vrai. Le bailleur étant resté propriétaire, il récupère le bien et réclame les loyers échus."}, {"e": "La LLD relève du régime du crédit à la consommation.", "b": 1, "just": "Faux. C'est un bail pur, hors du régime du crédit à la consommation."}, {"e": "En fin de LLD, la restitution du véhicule est obligatoire.", "b": 0, "just": "Vrai. Aucune option d'achat n'est prévue : le véhicule revient au bailleur."}, {"e": "La LOA est un contrat purement locatif.", "b": 1, "just": "Faux. C'est un bail assorti d'une option d'achat, assimilé à un crédit : conclue par un consommateur, elle relève du crédit à la consommation."}, {"e": "La LLD inclut fréquemment l'entretien et l'assurance du véhicule.", "b": 0, "just": "Vrai. C'est un de ses arguments commerciaux, surtout en flotte d'entreprise."}], "bocal": [{"lib": "Le vocabulaire juridique employé est juste"}, {"lib": "La voie procédurale citée est la bonne"}, {"lib": "La restitution du véhicule est demandée"}, {"lib": "Une solution concrète est proposée"}, {"lib": "La posture tient jusqu'au bout de l'entretien"}], "suretes": [{"lib": "Prêt de 200 K€ à une SARL — le dirigeant veut s'engager personnellement", "cor": "Cautionnement personnel et solidaire du dirigeant. La caution solidaire renonce aux bénéfices de discussion et de division."}, {"lib": "Crédit pour achat immobilier locatif — garantie sur le bien financé", "cor": "Hypothèque légale spéciale du prêteur de deniers, ou hypothèque conventionnelle. Droit de préférence et droit de suite sur le bien financé."}, {"lib": "Vente de matériel industriel à crédit — risque sur la solvabilité de l'acheteur", "cor": "Clause de réserve de propriété, complétée le cas échéant d'un gage. Le vendeur peut revendiquer le bien, y compris en procédure collective."}, {"lib": "Prêt à un particulier sans garantie réelle disponible", "cor": "Cautionnement d'un tiers, et assurance emprunteur pour couvrir décès et invalidité."}, {"lib": "Crédit garanti par un portefeuille d'actions cotées", "cor": "Nantissement de compte-titres. Actifs liquides, réalisation rapide, rang efficace."}, {"lib": "Avance de fonds à une filiale par sa société mère", "cor": "Lettre d'intention, dont la portée dépend de la rédaction, voire cautionnement de la mère si l'on veut une garantie ferme."}], "qcmFinal": [{"e": "Le droit privé régit notamment :", "o": ["les rapports entre l'État et les administrés", "les rapports entre personnes privées", "les crimes et délits", "le droit fiscal"], "b": 1, "just": "Le droit privé régit les rapports entre personnes privées : particuliers et entreprises."}, {"e": "La Cour de cassation est la juridiction suprême :", "o": ["de l'ordre administratif", "de l'ordre judiciaire", "de l'ordre constitutionnel", "de l'ordre européen"], "b": 1, "just": "Elle est au sommet de l'ordre judiciaire ; le Conseil d'État l'est pour l'ordre administratif."}, {"e": "Le créancier privilégié bénéficie :", "o": ["d'aucun avantage particulier", "d'un droit de préférence", "d'une remise de dette automatique", "d'un délai prolongé"], "b": 1, "just": "Le privilège confère un droit de préférence : il est payé avant les chirographaires sur le prix de l'actif concerné."}, {"e": "Le titre exécutoire permet :", "o": ["de négocier amiablement", "le recours à l'exécution forcée", "d'annuler une dette", "d'obtenir un délai de grâce"], "b": 1, "just": "Il autorise la mise en œuvre des voies d'exécution forcée par commissaire de justice."}, {"e": "Le référé-provision suppose une créance :", "o": ["prescrite", "contestée", "non sérieusement contestable", "éteinte"], "b": 2, "just": "Le juge des référés accorde une provision lorsque l'obligation n'est pas sérieusement contestable."}, {"e": "La saisie-attribution :", "o": ["porte sur des immeubles", "porte sur les rémunérations", "porte sur des sommes détenues par un tiers", "ne nécessite pas de titre"], "b": 2, "just": "Elle porte sur des créances de sommes d'argent détenues par un tiers, typiquement le solde bancaire, et requiert un titre exécutoire."}, {"e": "La cessation des paiements est :", "o": ["l'impossibilité de faire face au passif exigible avec l'actif disponible", "un état de faillite définitif", "l'arrêt total de l'activité", "une faute de gestion"], "b": 0, "just": "C'est la définition exacte, et les trois autres réponses sont des idées reçues fréquentes."}, {"e": "Le TAEG inclut :", "o": ["uniquement les intérêts", "intérêts, frais et assurances obligatoires", "uniquement les frais de dossier", "les pénalités de retard"], "b": 1, "just": "Le TAEG intègre le coût total du crédit, exprimé en pourcentage annuel."}, {"e": "En LLD :", "o": ["le locataire devient propriétaire en fin de contrat", "il existe une option d'achat", "la restitution du véhicule est obligatoire", "le contrat suit le régime du crédit conso"], "b": 2, "just": "La location longue durée ne comporte pas d'option d'achat : le véhicule doit être restitué."}, {"e": "La clause de réserve de propriété :", "o": ["est interdite", "protège le vendeur impayé en procédure collective", "n'est plus en vigueur depuis 2022", "ne joue qu'entre particuliers"], "b": 1, "just": "Le vendeur peut revendiquer le bien tant que le prix n'est pas payé, y compris en procédure collective."}, {"e": "La caution solidaire :", "o": ["bénéficie du bénéfice de discussion", "renonce aux bénéfices de discussion et de division", "ne paie qu'après le débiteur", "ne s'engage que pour les intérêts de la dette"], "b": 1, "just": "Le créancier peut la poursuivre directement et pour le tout."}, {"e": "L'hypothèque conventionnelle se constitue par :", "o": ["un simple écrit sous seing privé", "acte notarié et publication", "déclaration au tribunal", "inscription au registre du commerce"], "b": 1, "just": "Elle exige un acte notarié et une inscription à la publicité foncière pour être opposable."}, {"e": "Dans une SNC, les associés :", "o": ["ont une responsabilité limitée aux apports", "ont une responsabilité illimitée et solidaire", "ne sont pas commerçants", "ne peuvent pas être poursuivis"], "b": 1, "just": "Ils répondent indéfiniment et solidairement des dettes sociales et ont la qualité de commerçant."}, {"e": "L'action en insuffisance d'actif est ouverte :", "o": ["au créancier directement", "au liquidateur judiciaire", "au tribunal de commerce uniquement", "au juge-commissaire"], "b": 1, "just": "Elle est exercée par le liquidateur judiciaire ; le ministère public peut également agir."}, {"e": "Depuis le 15 mai 2022, l'entrepreneur individuel :", "o": ["doit créer une EIRL", "bénéficie automatiquement de la séparation patrimoine pro / personnel", "est obligatoirement soumis à l'IS", "n'a plus de protection patrimoniale"], "b": 1, "just": "Le statut unique sépare de plein droit le patrimoine professionnel du patrimoine personnel."}], "chronoListe": ["Mise en demeure de payer adressée à MARTIN SAS", "Jugement d'ouverture du redressement judiciaire", "Première relance amiable téléphonique", "Délivrance d'un titre exécutoire par injonction de payer", "Déclaration de créance auprès du mandataire judiciaire", "Échéance contractuelle dépassée (J+30)", "Saisie-attribution sur le compte bancaire", "Cessation des paiements de MARTIN SAS"], "chronoOrdre": [6, 3, 1, 4, 8, 7, 2, 5]};
+let INITS = {};
+const E = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D = (cle, lib) => `<button class="def" data-def="${cle}">${lib}</button>`;
+const SLIDES = [{"t":"Couverture","init":"","h":`
+<section class="slide plein">
+  <div class="marque">TMK PERFORMANCES</div>
+  <h1>Introduction<br>générale au droit</h1>
+  <div class="sst">Guide pratique à l'usage des professionnels du recouvrement</div>
+  <div class="bas">Durée : 7 heures · Module préparatoire au MOOC Recouvrement<br>
+  Support projeté par l'intervenant — Document interne TMK Performances</div>
+</section>`},{"t":"Le programme de la journée","init":"setup","h":`
+<section class="slide">
+  <div class="haut">Bienvenue</div><h1>Le programme de la journée</h1><div class="sst">7 heures pour poser les fondations juridiques du recouvrement</div>
+  <div class="corps">
+    <div class="prog">
+      <div>
+        <div class="titrecol">Matinée · 4 h</div>
+        <div class="l"><span class="h">8h30 — 8h45</span><span>Accueil<span class="s">Déroulé de la journée et constitution des équipes</span></span></div>
+        <div class="l"><span class="h">8h45 — 9h00</span><span>Ouverture<span class="s">Objectifs et remise du dossier 2026-118</span></span></div>
+        <div class="l"><span class="h">9h00 — 10h00</span><span>Les sources du droit et l'organisation judiciaire</span></div>
+        <div class="l pause"><span class="h">10h00 — 10h10</span><span>Pause</span></div>
+        <div class="l"><span class="h">10h10 — 12h10</span><span>Le lexique du chargé de recouvrement<span class="s">Créance, procédures, procédures collectives</span></span></div>
+        <div class="l"><span class="h">12h10 — 12h30</span><span>Synthèse matinée<span class="s">QCM bilan</span></span></div>
+      </div>
+      <div>
+        <div class="titrecol">Après-midi · 3 h</div>
+        <div class="l"><span class="h">13h30 — 15h00</span><span>Les contrats du recouvrement<span class="s">Crédit conso, LOA, LLD</span></span></div>
+        <div class="l pause"><span class="h">15h00 — 15h10</span><span>Pause</span></div>
+        <div class="l"><span class="h">15h10 — 15h50</span><span>Sûretés et garanties</span></div>
+        <div class="l"><span class="h">15h50 — 16h30</span><span>Sociétés commerciales et clôture</span></div>
+      </div>
+    </div>
+    <div class="setup">
+      <h4>Constitution des équipes</h4>
+      <div class="champs">
+        <input id="eq0" maxlength="18"><input id="eq1" maxlength="18"><input id="eq2" maxlength="18"><input id="eq3" maxlength="18">
+      </div>
+      <div class="barre"><button class="btn" onclick="enregistrerEquipes()">Enregistrer les équipes</button>
+      <span class="aide" id="aideEq">Les noms suivent tout le support et alimentent le championnat.</span></div>
+    </div>
+  </div>
+</section>`},{"t":"Objectifs pédagogiques","init":"","h":`
+<section class="slide">
+  <div class="haut">Objectifs pédagogiques</div><h1>À l'issue de la journée, vous saurez…</h1>
+  <div class="corps">
+    <div class="objectif"><div class="n">1</div><div><div class="t">Identifier les branches et les sources du droit</div><div class="d">Droit public et privé, hiérarchie des normes, organisation judiciaire</div></div></div>
+    <div class="objectif"><div class="n">2</div><div><div class="t">Maîtriser le vocabulaire technique du recouvrement</div><div class="d">Créance, prescription, forclusion, titre exécutoire, procédures collectives</div></div></div>
+    <div class="objectif"><div class="n">3</div><div><div class="t">Analyser les clauses essentielles des contrats</div><div class="d">Crédit conso, découvert bancaire, LOA, LLD</div></div></div>
+    <div class="objectif"><div class="n">4</div><div><div class="t">Comprendre les mécanismes de garanties</div><div class="d">Sûretés personnelles et réelles, efficacité en procédure collective</div></div></div>
+    <div class="objectif"><div class="n">5</div><div><div class="t">Identifier les formes sociales et leurs implications</div><div class="d">Responsabilité limitée ou illimitée, responsabilité des dirigeants</div></div></div>
+    <div class="pied2"><b>Remise du ${D('dossier',"dossier 2026-118")}.</b> Une enveloppe par équipe.
+      La question de la journée : aurait-on pu récupérer les 21 600 € ? Réponse à 16h15.</div>
+  </div>
+</section>`},{"t":"Séquence 1","init":"","h":`<section class="slide transition"><div class="eti">TMK Performances</div><h1>Séquence 1</h1><div class="sst">Le droit, à quoi ça sert ? · 9h00 — 10h00</div></section>`},{"t":"Les branches du droit","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 1 · Le droit, à quoi ça sert ?</div><h1>Les branches du droit</h1><div class="sst">Le droit français se divise en deux grandes familles</div>
+  <div class="corps">
+    <div class="colonnes">
+      <div class="col">
+        <div class="chapeau">${D('prive',"Droit privé")}</div>
+        <div class="sous">Rapports entre personnes privées</div>
+        <div class="corps2">
+          <div class="lab">Principe</div>
+          <p class="p17">${D('autonomie',"Autonomie de la volonté")} · ${D('egalite',"Égalité des parties")}</p>
+          <div class="lab">Domaines</div>
+          <ul class="puces"><li>${D('civil',"Droit civil (droit commun)")}</li><li>${D('commercial',"Droit commercial")}</li><li>${D('travail',"Droit du travail")}</li><li>${D('dip',"Droit international privé")}</li></ul>
+        </div>
+      </div>
+      <div class="col fonce">
+        <div class="chapeau">${D('public',"Droit public")}</div>
+        <div class="sous">Organisation de l'État et rapports avec les administrés</div>
+        <div class="corps2">
+          <div class="lab">Principe</div>
+          <p class="p17">${D('prerogatives',"Prérogatives de puissance publique")}</p>
+          <div class="lab">Domaines</div>
+          <ul class="puces"><li>${D('constit',"Droit constitutionnel")}</li><li>${D('administratif',"Droit administratif")}</li><li>${D('fiscal',"Droit fiscal")}</li><li>${D('dipu',"Droit international public")}</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="pied2"><b>À retenir :</b> le ${D('penalmixte',"droit pénal")} est un droit mixte — rattaché à l'ordre judiciaire mais protégeant l'intérêt général</div>
+  </div>
+</section>`},{"t":"La hiérarchie des normes","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 1 · Les sources du droit</div><h1>La hiérarchie des normes</h1><div class="sst">Pyramide de Kelsen — chaque norme doit respecter celle qui lui est supérieure</div>
+  <div class="corps">
+    <div class="pyr">
+      <div class="etg" style="width:42%;background:#5E1349">${D('constitution',"Constitution + bloc de constitutionnalité")}</div>
+      <div class="etg" style="width:56%;background:#77205C">${D('traites',"Traités · Droit de l'Union européenne")}</div>
+      <div class="etg" style="width:68%;background:#8C1E70">${D('organiques',"Lois organiques")}</div>
+      <div class="etg" style="width:80%;background:#A93E8C">${D('loi',"Lois ordinaires · Ordonnances")}</div>
+      <div class="etg" style="width:92%;background:#C77BAA">${D('reglement',"Règlements : décrets, arrêtés")}</div>
+    </div>
+    <div class="pied2"><b>« Nul n'est censé ignorer la loi »</b> · La loi entre en vigueur à la date qu'elle fixe ou, à défaut, le lendemain de sa publication au Journal officiel, et s'impose à tous.</div>
+  </div>
+</section>`},{"t":"Sources créatrices et d'interprétation","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 1 · Les sources du droit</div><h1>Sources créatrices · Sources d'interprétation</h1>
+  <div class="corps">
+    <div class="quatre">
+      <div class="fiche"><span class="eti">Créatrice</span><h3>${D('loifiche',"La loi")}</h3>
+        <p>Source principale du droit français. Votée par le Parlement dans les matières de sa compétence ; le règlement intervient pour tout le reste.</p></div>
+      <div class="fiche"><span class="eti">Créatrice</span><h3>${D('coutume',"La coutume")}</h3>
+        <p>Règle née de la répétition prolongée d'un usage perçu comme obligatoire. Résiduelle, mais subsiste en droit commercial et maritime.</p></div>
+      <div class="fiche interp"><span class="eti">Interprétation</span><h3>${D('jurisprudence',"La jurisprudence")}</h3>
+        <p>Ensemble des décisions des juridictions. Le juge ne crée pas la loi, mais la jurisprudence constante a une autorité de fait considérable.</p></div>
+      <div class="fiche interp"><span class="eti">Interprétation</span><h3>${D('doctrine',"La doctrine")}</h3>
+        <p>Travaux des juristes. Ne crée pas de droit mais influence le législateur, les juges et les praticiens.</p></div>
+    </div>
+  </div>
+</section>`},{"t":"Le dualisme juridictionnel","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 1 · Organisation judiciaire</div><h1>Le dualisme juridictionnel français</h1><div class="sst">Deux ordres distincts, deux juridictions suprêmes</div>
+  <div class="corps">
+    <div class="colonnes">
+      <div class="col">
+        <div class="chapeau">${D('ordre_j',"Ordre judiciaire")}</div>
+        <div class="sous">Suprême : ${D('cassation',"Cour de cassation")}</div>
+        <div class="liste">
+          <div class="ligne"><span class="cle">1er degré civil</span><span class="val">${D('tj',"Tribunal judiciaire (TJ)")}</span></div>
+          <div class="ligne"><span class="cle">1er degré commercial</span><span class="val">${D('tc',"Tribunal de commerce (TC)")}</span></div>
+          <div class="ligne"><span class="cle">1er degré social</span><span class="val">${D('cph',"Conseil de prud'hommes (CPH)")}</span></div>
+          <div class="ligne"><span class="cle">1er degré pénal</span><span class="val">${D('penal',"Tribunal correctionnel / Cour d'assises")}</span></div>
+          <div class="ligne"><span class="cle">2e degré</span><span class="val">${D('appel',"Cour d'appel (CA)")}</span></div>
+        </div>
+      </div>
+      <div class="col fonce">
+        <div class="chapeau">${D('ordre_a',"Ordre administratif")}</div>
+        <div class="sous">Suprême : ${D('ce',"Conseil d'État")}</div>
+        <div class="liste">
+          <div class="ligne"><span class="cle">1er degré</span><span class="val">${D('ta',"Tribunal administratif (TA)")}</span></div>
+          <div class="ligne"><span class="cle">2e degré</span><span class="val">${D('caa',"Cour administrative d'appel (CAA)")}</span></div>
+          <div class="ligne"><span class="cle">Spécial</span><span class="val">${D('specialisees',"Juridictions spécialisées")}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pied2">Le ${D('conflits',"Tribunal des conflits")} tranche les conflits de compétence entre les deux ordres.</div>
+  </div>
+</section>`},{"t":"Épreuve 1 — Quelle juridiction ?","init":"quizjur","h":`
+<section class="slide">
+  <div class="haut">Activité · Séquence 1 · Épreuve 1 du championnat</div><h1><span id='qjTitre'>Quelle juridiction pour quel litige ?</span></h1>
+  <div class="corps" id="zoneQuizJur"></div>
+</section>`},{"t":"Pause","init":"","h":`<section class="slide transition"><div class="eti">10h00 — 10h10</div><h1>Pause</h1><div class="sst">Reprise à 10h10 précises</div></section>`},{"t":"Séquence 2","init":"","h":`<section class="slide transition"><div class="eti">TMK Performances</div><h1>Séquence 2</h1><div class="sst">Le lexique du chargé de recouvrement · 10h10 — 12h10</div></section>`},{"t":"Les fondamentaux de la créance","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 2 · Le lexique du chargé de recouvrement</div><h1>Les fondamentaux de la créance</h1><div class="sst">Vocabulaire de base à maîtriser</div>
+  <div class="corps">
+    <div class="quatre six">
+      <div class="fiche"><h3>${D('creance',"Créance")}</h3><p>Droit d'exiger d'une autre personne le paiement d'une somme d'argent</p></div>
+      <div class="fiche"><h3>${D('debiteur',"Débiteur")}</h3><p>Personne tenue d'exécuter une obligation envers un créancier</p></div>
+      <div class="fiche"><h3>${D('chirographaire',"Créancier chirographaire")}</h3><p>Créancier sans sûreté — payé après les privilégiés en procédure collective</p></div>
+      <div class="fiche"><h3>${D('privilegie',"Créancier privilégié")}</h3><p>Créancier avec droit de préférence (Trésor, URSSAF…)</p></div>
+      <div class="fiche"><h3>${D('solidarite',"Solidarité passive")}</h3><p>Plusieurs débiteurs tenus chacun pour le tout</p></div>
+      <div class="fiche"><h3>${D('cession',"Cession de créance")}</h3><p>Transfert d'une créance d'un créancier à un tiers</p></div>
+    </div>
+  </div>
+</section>`},{"t":"3 notions à ne pas confondre","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 2 · Notions-pivots</div><h1>3 notions à ne pas confondre</h1><div class="sst">Pièges classiques du métier</div>
+  <div class="corps">
+    <div class="trois">
+      <div class="carte"><div class="tt">${D('prescription',"Prescription")}</div>
+        <div class="chiffre">Délai de droit commun<br>5 ans</div>
+        <div class="corps3">Extinction d'un droit par non-exercice prolongé de l'action en justice (art. 2224 C. civ.).
+          Elle peut être ${D('interruption',"interrompue")} par certains actes seulement.</div></div>
+      <div class="carte"><div class="tt">${D('forclusion',"Forclusion")}</div>
+        <div class="chiffre">Crédit conso<br>2 ans (${D('prefix',"préfix")})</div>
+        <div class="corps3">Délai d'ordre public qui court à compter du ${D('point_depart',"premier incident non régularisé")}.
+          Il vaut pour toute la dette, ${D('termes',"capital compris")}.</div></div>
+      <div class="carte"><div class="tt">${D('decheance',"Déchéance du terme")}</div>
+        <div class="chiffre">Exigibilité immédiate<br>de toute la dette</div>
+        <div class="corps3">Exigibilité anticipée de l'intégralité de la dette après un défaut de paiement ou un événement prévu au contrat.</div></div>
+    </div>
+    <div class="pied2"><b>La confusion à éviter :</b> la prescription se relance par une reconnaissance de dette ou un paiement ; la forclusion, non : seule une demande en justice l'interrompt.
+      À côté d'elles existe la ${D('l218',"prescription biennale du droit de la consommation")}, qui dure aussi deux ans.</div>
+  </div>
+</section>`},{"t":"Procédures judiciaires de recouvrement","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 2 · Les procédures</div><h1>Procédures judiciaires de recouvrement</h1><div class="sst">Les voies que vous mobiliserez au quotidien</div>
+  <div class="corps">
+    <div class="liste bord">
+      <div class="ligne"><span class="cle">${D('titre',"Titre exécutoire")}</span><span class="val">Jugement, acte notarié, ordonnance d'injonction de payer devenue définitive</span></div>
+      <div class="ligne"><span class="cle">${D('ijp',"Injonction de payer")}</span><span class="val">Procédure non contradictoire pour créance certaine, liquide, exigible</span></div>
+      <div class="ligne"><span class="cle">${D('refere',"Référé-provision")}</span><span class="val">Provision rapide sur créance non sérieusement contestable, sans condition d'urgence</span></div>
+      <div class="ligne"><span class="cle">${D('saisie_attribution',"Saisie-attribution")}</span><span class="val">Sommes détenues par un tiers. Effet attributif immédiat</span></div>
+      <div class="ligne"><span class="cle">${D('saisie_vente',"Saisie-vente")}</span><span class="val">Saisie et vente aux enchères des biens meubles corporels</span></div>
+      <div class="ligne"><span class="cle">${D('saisie_remuneration',"Saisie des rémunérations")}</span><span class="val">Saisie des salaires par commissaire de justice, sans juge depuis le 1er juillet 2025. Quotités insaisissables</span></div>
+      <div class="ligne"><span class="cle">${D('commissaire',"Commissaire de justice")}</span><span class="val">Officier ministériel. Signifie, exécute, constate</span></div>
+      <div class="ligne"><span class="cle">${D('ficp',"FICP")}</span><span class="val">Fichier des incidents de remboursement des crédits aux particuliers</span></div>
+    </div>
+  </div>
+</section>`},{"t":"L'échelle des procédures collectives","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 2 · Procédures collectives</div><h1>L'échelle des procédures collectives</h1><div class="sst">De la prévention à la liquidation</div>
+  <div class="corps">
+    <div class="frise">
+      <div class="et"><div class="n">1</div><div class="l">${D('mandat_adhoc',"Mandat ad hoc")}</div><div class="s">Préventif · confidentiel</div></div>
+      <div class="et"><div class="n">2</div><div class="l">${D('conciliation',"Conciliation")}</div><div class="s">45 jours de cessation des paiements au plus</div></div>
+      <div class="et"><div class="n">3</div><div class="l">${D('sauvegarde',"Sauvegarde")}</div><div class="s">Difficultés sans cessation des paiements</div></div>
+      <div class="et"><div class="n">4</div><div class="l">${D('redressement',"Redressement")}</div><div class="s">${D('cessation',"Cessation des paiements")} · redressement possible</div></div>
+      <div class="et"><div class="n">5</div><div class="l">${D('liquidation',"Liquidation")}</div><div class="s">Redressement impossible</div></div>
+    </div>
+    <div class="pied2"><b>Effets clés pour le chargé de recouvrement :</b>
+      ${D('arret_poursuites',"arrêt des poursuites individuelles")} · ${D('declaration',"déclaration de créance dans les 2 mois")}
+      suivant la publication au ${D('bodacc',"BODACC")}</div>
+  </div>
+</section>`},{"t":"Épreuve 2 — Memory juridique","init":"memory","h":`
+<section class="slide">
+  <div class="haut">Activité · Séquence 2 · Épreuve 2 du championnat</div><h1>Memory juridique</h1><div class="sst">20 cartes face cachée · 10 termes et 10 définitions · 25 minutes</div>
+  <div class="corps">
+    <div class="colonnes">
+      <div>
+        <div class="lab">La règle</div>
+        <p>Les quatre équipes retournent deux cartes à tour de rôle pour reconstituer les paires.
+        Quand une paire correspond, l'équipe la conserve et rejoue. L’avocat arbitre les paires douteuses
+        en valorisant la justification.</p>
+        <div class="lab">Pour gagner</div>
+        <p>L'équipe qui détient le plus de paires en fin de partie. En cas d'égalité, la dernière paire trouvée départage.
+        Un point par paire, reporté ci-contre.</p>
+        <div class="lab">Les dix paires à reconstituer</div>
+        <div class="liste bord petit"><div class="ligne"><span class="cle">Créance</span><span class="val">Droit d'exiger d'une autre personne le paiement d'une somme d'argent</span></div><div class="ligne"><span class="cle">Débiteur</span><span class="val">Personne tenue d'exécuter une obligation envers un créancier</span></div><div class="ligne"><span class="cle">Prescription</span><span class="val">Extinction d'un droit par non-exercice prolongé — 5 ans en droit commun</span></div><div class="ligne"><span class="cle">Forclusion</span><span class="val">Perte du droit d'agir par écoulement d'un délai préfix — 2 ans en crédit conso</span></div><div class="ligne"><span class="cle">Déchéance du terme</span><span class="val">Exigibilité anticipée de toute la dette à la suite d'un défaut</span></div><div class="ligne"><span class="cle">Solidarité passive</span><span class="val">Plusieurs débiteurs tenus chacun pour le tout</span></div><div class="ligne"><span class="cle">Cession de créance</span><span class="val">Transfert d'une créance à un tiers, opposable après notification</span></div><div class="ligne"><span class="cle">Titre exécutoire</span><span class="val">Document permettant l'exécution forcée</span></div><div class="ligne"><span class="cle">Injonction de payer</span><span class="val">Procédure non contradictoire pour créance certaine, liquide, exigible</span></div><div class="ligne"><span class="cle">Commissaire de justice</span><span class="val">Officier ministériel issu de la fusion de 2022</span></div></div>
+      </div>
+      <div id="zoneMemory"></div>
+    </div>
+  </div>
+</section>`},{"t":"Épreuve 3 — Le juste prix des délais","init":"justeprix","h":`
+<section class="slide">
+  <div class="haut">Activité · Séquence 2 · Épreuve 3 du championnat</div><h1>Le juste prix des délais</h1><div class="sst">Huit chiffres · chiffre exact 2 points · chiffre le plus proche 1 point</div>
+  <div class="corps" id="zoneJustePrix"></div>
+</section>`},{"t":"Fil rouge — Chronologie du dossier","init":"chrono","h":`
+<section class="slide">
+  <div class="haut">Activité · Séquence 2 · Fil rouge, hors barème</div><h1>Reconstituer la chronologie du dossier 2026-118</h1>
+  <div class="corps">
+    <div class="pied2" style="margin-top:0"><b>Énoncé.</b> La société DUPONT SARL vend une machine-outil à la société MARTIN SAS
+      le 15 mars 2024 pour 18 000 € HT, payable à 30 jours. La facture demeure impayée. Servez-vous des dates
+      portées sur les pièces du dossier 2026-118.</div>
+    <p class="consigne">Les huit événements sont présentés dans le désordre, numérotés de 1 à 8.
+      Chaque équipe reconstitue la chronologie et vous annonce sa suite de numéros — par exemple 6 · 4 · 1 · 5 …</p>
+    <div class="colonnes">
+      <div class="liste bord" id="listeChrono"><div class="ligne chr" data-num="1"><span class="cle num">1</span><span class="val">Mise en demeure de payer adressée à MARTIN SAS</span></div><div class="ligne chr" data-num="2"><span class="cle num">2</span><span class="val">Jugement d'ouverture du redressement judiciaire</span></div><div class="ligne chr" data-num="3"><span class="cle num">3</span><span class="val">Première relance amiable téléphonique</span></div><div class="ligne chr" data-num="4"><span class="cle num">4</span><span class="val">Délivrance d'un titre exécutoire par injonction de payer</span></div><div class="ligne chr" data-num="5"><span class="cle num">5</span><span class="val">Déclaration de créance auprès du mandataire judiciaire</span></div><div class="ligne chr" data-num="6"><span class="cle num">6</span><span class="val">Échéance contractuelle dépassée (J+30)</span></div><div class="ligne chr" data-num="7"><span class="cle num">7</span><span class="val">Saisie-attribution sur le compte bancaire</span></div><div class="ligne chr" data-num="8"><span class="cle num">8</span><span class="val">Cessation des paiements de MARTIN SAS</span></div></div>
+      <div id="zoneChrono"></div>
+    </div>
+    <div class="pied2 masquee" id="corrChrono"><b>Le point qui compte :</b> la saisie (6 octobre 2025) précède bien le jugement d'ouverture
+      (3 novembre 2025), mais elle suit la date de cessation des paiements (1er septembre 2025) : elle tombe en période suspecte
+      et peut être annulée si DUPONT connaissait la cessation des paiements. Faites remplir les questions 1, 2 et 2 bis du dossier 2026-118.</div>
+  </div>
+</section>`},{"t":"Séquence 3","init":"","h":`<section class="slide transition"><div class="eti">TMK Performances</div><h1>Séquence 3</h1><div class="sst">Synthèse de la matinée · 12h10 — 12h30</div></section>`},{"t":"Carte mentale collective","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 3 · Synthèse matinée</div><h1>Carte mentale collective</h1><div class="sst">Reconstruisons ensemble les notions du matin</div>
+  <div class="corps">
+    <div class="mental">
+      <div class="centre">Le droit du<br>recouvrement</div>
+      <div class="branches">
+        <div class="br">Branches du droit</div><div class="br">Sources du droit</div><div class="br">Organisation judiciaire</div>
+        <div class="br">Lexique de la créance</div><div class="br">Procédures de recouvrement</div><div class="br">Procédures collectives</div>
+      </div>
+    </div>
+    <div class="pied2">À chaque branche, citez deux termes ou concepts vus ce matin — réponse collective au paperboard.</div>
+  </div>
+</section>`},{"t":"Épreuve 4 — QCM bilan de la matinée","init":"qcmbilan","h":`
+<section class="slide">
+  <div class="haut">Évaluation · Séquence 3 · Épreuve 4 du championnat</div><h1><span id='qbTitre'>QCM bilan de la matinée</span></h1><div class="sst">10 questions · en équipe, aux cartons · 1 point par bonne réponse</div>
+  <div class="corps" id="zoneQcmBilan"></div>
+</section>`},{"t":"Pause déjeuner","init":"","h":`<section class="slide transition"><div class="eti">12h30 — 13h30</div><h1>Pause déjeuner</h1><div class="sst">Reprise à 13h30 précises · Bon appétit</div></section>`},{"t":"Séquence 4","init":"","h":`<section class="slide transition"><div class="eti">TMK Performances</div><h1>Séquence 4</h1><div class="sst">Les contrats du recouvrement · 13h30 — 15h00</div></section>`},{"t":"Le crédit à la consommation","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 4 · Les contrats</div><h1>Le ${D('credit_conso',"crédit à la consommation")}</h1><div class="sst">Articles L. 312-1 et suivants du Code de la consommation · régime en vigueur depuis le 20 novembre 2026</div>
+  <div class="corps">
+    <div class="pied2" style="margin-top:0"><b>Définition.</b> Tout crédit consenti par un professionnel à un consommateur jusqu'à 100 000 €,
+      sans montant plancher, à l'exclusion des crédits immobiliers (ord. n° 2025-880 du 3 sept. 2025).</div>
+    <div class="liste bord">
+      <div class="ligne"><span class="cle">${D('taeg',"TAEG")}</span><span class="val">Coût total du crédit : intérêts, frais et assurances obligatoires. Erreur → déchéance des intérêts</span></div>
+      <div class="ligne"><span class="cle">Durée et échéancier</span><span class="val">Nombre, montant et dates des mensualités. Toute modification passe par un avenant</span></div>
+      <div class="ligne"><span class="cle">${D('retractation',"Droit de rétractation")}</span><span class="val">14 jours calendaires à compter de l'acceptation de l'offre</span></div>
+      <div class="ligne"><span class="cle">${D('decheance',"Déchéance du terme")}</span><span class="val">Conditions de l'exigibilité immédiate du capital restant dû</span></div>
+      <div class="ligne"><span class="cle">${D('assurance_emprunteur',"Assurance emprunteur")}</span><span class="val">Souvent exigée. Entre dans le TAEG lorsqu'elle est obligatoire</span></div>
+    </div>
+    <div class="pied2"><b>Point recouvrement :</b> la ${D('forclusion',"forclusion biennale")} est d'ordre public et court à compter du premier incident non régularisé.</div>
+  </div>
+</section>`},{"t":"Le découvert bancaire","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 4 · Les contrats</div><h1>Le découvert bancaire</h1><div class="sst">Consenti à un consommateur, il relève du crédit à la consommation dès son octroi</div>
+  <div class="corps">
+    <div class="colonnes">
+      <div class="col">
+        <div class="chapeau">${D('decouvert_autorise',"Découvert autorisé")}</div>
+        <div class="sous">Prévu par convention</div>
+        <div class="corps2"><ul class="puces">
+          <li>Plafond convenu contractuellement</li>
+          <li>Taux d'intérêt déterminé (${D('agios',"agios")})</li>
+          <li>Révocable avec préavis raisonnable</li>
+          <li>Soumis au Code de la consommation dès l'octroi</li></ul></div>
+      </div>
+      <div class="col fonce">
+        <div class="chapeau">${D('decouvert_non_autorise',"Dépassement non autorisé")}</div>
+        <div class="sous">Facilité de caisse tolérée</div>
+        <div class="corps2"><ul class="puces">
+          <li>Génère agios et ${D('commission',"commission d'intervention")}</li>
+          <li>Commission plafonnée : 8 € par opération, 80 € par mois</li>
+          <li>Tolérance unilatérale de la banque</li>
+          <li>Peut être invoqué contre la banque par le débiteur</li></ul></div>
+      </div>
+    </div>
+    <div class="pied2">Le découvert non autorisé répété est un argument de défense du débiteur contre la banque :
+      devoir de mise en garde pour un particulier, conditions strictes de l'article L. 650-1 C. com. pour une entreprise.</div>
+  </div>
+</section>`},{"t":"LOA et LLD","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 4 · Les contrats</div><h1>${D('loa',"LOA")} contre ${D('lld',"LLD")}</h1><div class="sst">Deux contrats voisins, deux régimes très différents</div>
+  <div class="corps">
+    <table class="comp">
+      <tr><th>Critère</th><th>LOA</th><th>LLD</th></tr>
+      <tr><td>Nature juridique</td><td>Bail avec option d'achat, assimilé à un crédit</td><td>Bail (location pure)</td></tr>
+      <tr><td>${D('option',"Option d'achat")}</td><td>Oui — droit de lever l'option</td><td>Non — restitution obligatoire</td></tr>
+      <tr><td>Propriété</td><td>Bailleur jusqu'à la levée éventuelle</td><td>Bailleur en permanence</td></tr>
+      <tr><td>Réglementation crédit</td><td>Oui si le locataire est un consommateur</td><td>Non</td></tr>
+      <tr><td>Services inclus</td><td>Limités</td><td>Souvent entretien, assurance, assistance</td></tr>
+      <tr><td>Fin de contrat</td><td>Lever l'option, prolonger ou restituer</td><td>Restituer uniquement</td></tr>
+    </table>
+    <div class="pied2"><b>En cas d'impayé LOA :</b> action en paiement des loyers ET en restitution du véhicule, le bailleur étant resté propriétaire.</div>
+  </div>
+</section>`},{"t":"Épreuve 5 — Chasse au TAEG et duel LOA / LLD","init":"ep5","h":`
+<section class="slide">
+  <div class="haut">Activité · Séquence 4 · Épreuve 5 du championnat</div><h1><span id='ep5Titre'>Chasse au TAEG et duel LOA / LLD</span></h1><div class="sst">Première manche 3 points · seconde manche 7 points</div>
+  <div class="corps" id="zoneEp5"></div>
+</section>`},{"t":"Atelier — J'analyse un contrat","init":"","h":`
+<section class="slide">
+  <div class="haut">Activité · Séquence 4 · Hors barème</div><h1>J'analyse un contrat</h1><div class="sst">15 minutes en équipes, puis 5 minutes de restitution croisée</div>
+  <div class="corps">
+    <p class="consigne">Chaque équipe reçoit un contrat fictif, crédit à la consommation ou LOA, et répond aux six questions.</p>
+    <div class="liste bord">
+      <div class="ligne"><span class="cle">1</span><span class="val">Quel est le type exact du contrat et son régime applicable ?</span></div>
+      <div class="ligne"><span class="cle">2</span><span class="val">Le TAEG est-il clairement identifiable ?</span></div>
+      <div class="ligne"><span class="cle">3</span><span class="val">La clause de déchéance du terme est-elle présente ? Dans quelles conditions joue-t-elle ?</span></div>
+      <div class="ligne"><span class="cle">4</span><span class="val">Quels sont les délais applicables : rétractation, prescription, forclusion ?</span></div>
+      <div class="ligne"><span class="cle">5</span><span class="val">En cas d'impayé, quelles voies de recouvrement peut-on mobiliser ?</span></div>
+      <div class="ligne"><span class="cle">6</span><span class="val">Quelles anomalies ou clauses déséquilibrées relevez-vous ?</span></div>
+    </div>
+    <div class="pied2">Faites remplir la question 3 du dossier 2026-118 dans la foulée.</div>
+  </div>
+</section>`},{"t":"Épreuve 6 — Entretien avec M. Schmidt","init":"bocal","h":`
+<section class="slide">
+  <div class="haut">Activité · Séquence 4 · Épreuve 6 du championnat</div><h1>Entretien avec un débiteur LOA en impayé</h1><div class="sst">Format bocal · l'avocat joue M. Schmidt · 3 minutes par équipe</div>
+  <div class="corps">
+    <div class="colonnes">
+      <div>
+        <div class="pied2" style="margin-top:0"><b>Le contexte.</b> M. Schmidt, artisan plaquiste en entreprise individuelle, a souscrit le 1er juin 2025
+          une LOA sur un fourgon de 22 000 € pour ses chantiers (contrat C). Il a trois loyers impayés, soit 1 200 €. Premier loyer
+          impayé il y a quatre mois. Il invoque une baisse de chantiers et refuse de restituer le fourgon, indispensable à son activité.
+          Attention : il n'est pas consommateur.</div>
+        <div class="lab">Le porte-parole doit</div>
+        <ul class="puces">
+          <li>mobiliser le vocabulaire vu en formation</li>
+          <li>identifier la voie procédurale envisageable</li>
+          <li>évaluer la pertinence d'un plan amiable</li>
+          <li>mesurer sa marge de négociation</li>
+        </ul>
+        <p class="aide">Les trois autres équipes écoutent, proposent une notation, et l'avocat tranche.</p>
+      </div>
+      <div id="zoneBocal"></div>
+    </div>
+  </div>
+</section>`},{"t":"Pause","init":"","h":`<section class="slide transition"><div class="eti">15h00 — 15h10</div><h1>Pause</h1><div class="sst">Reprise à 15h10 précises</div></section>`},{"t":"Séquence 5","init":"","h":`<section class="slide transition"><div class="eti">TMK Performances</div><h1>Séquence 5</h1><div class="sst">Sûretés et garanties · 15h10 — 15h50</div></section>`},{"t":"Sûretés personnelles et réelles","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 5 · Sûretés</div><h1>Sûretés personnelles contre sûretés réelles</h1><div class="sst">Réforme du 15 septembre 2021, en vigueur au 1er janvier 2022</div>
+  <div class="corps">
+    <div class="colonnes">
+      <div class="col">
+        <div class="chapeau">${D('sur_personnelle',"Sûretés personnelles")}</div>
+        <div class="sous">On ajoute un débiteur</div>
+        <div class="corps2">
+          <div class="lab">Exemples</div>
+          <ul class="puces"><li>${D('cautionnement',"Cautionnement")}</li><li>${D('garantie_autonome',"Garantie autonome")}</li><li>${D('lettre_intention',"Lettre d'intention")}</li></ul>
+          <div class="lab">Efficacité en procédure collective</div>
+          <p>Limitée si le garant tombe lui-même en procédure collective</p>
+          <div class="lab">Coût</div><p>Faible</p>
+        </div>
+      </div>
+      <div class="col fonce">
+        <div class="chapeau">${D('sur_reelle',"Sûretés réelles")}</div>
+        <div class="sous">On affecte un bien en garantie</div>
+        <div class="corps2">
+          <div class="lab">Exemples</div>
+          <ul class="puces"><li>${D('gage',"Gage")} et ${D('nant_creances',"nantissement")}</li><li>${D('hyp_conv',"Hypothèque")}</li><li>${D('reserve',"Réserve de propriété")}</li><li>${D('fiducie',"Fiducie-sûreté")}</li></ul>
+          <div class="lab">Efficacité en procédure collective</div>
+          <p>Forte : ${D('preference',"droit de préférence")} et souvent ${D('suite',"droit de suite")}</p>
+          <div class="lab">Coût</div><p>Variable : notaire et publication pour l'hypothèque</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`},{"t":"Le cautionnement","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 5 · Sûretés personnelles</div><h1>Le cautionnement</h1><div class="sst">Sûreté personnelle la plus répandue — art. 2288 et suivants du Code civil</div>
+  <div class="corps">
+    <div class="liste bord">
+      <div class="ligne"><span class="cle">${D('accessoriete',"Accessoriété")}</span><span class="val">Le cautionnement suit le sort de la dette principale — il s'éteint avec elle</span></div>
+      <div class="ligne"><span class="cle">Solidarité</span><span class="val">La caution solidaire renonce aux bénéfices de discussion et de division</span></div>
+      <div class="ligne"><span class="cle">${D('discussion',"Bénéfice de discussion")}</span><span class="val">Caution simple : exige que le créancier saisisse d'abord les biens du débiteur</span></div>
+      <div class="ligne"><span class="cle">${D('division',"Bénéfice de division")}</span><span class="val">Répartit la poursuite entre plusieurs cautions</span></div>
+      <div class="ligne"><span class="cle">${D('proportionnalite',"Proportionnalité")}</span><span class="val">L'engagement doit être proportionné aux facultés de la caution personne physique</span></div>
+      <div class="ligne"><span class="cle">${D('mention',"Mention manuscrite")}</span><span class="val">Apposée par toute caution personne physique, à peine de nullité, quel que soit le créancier</span></div>
+      <div class="ligne"><span class="cle">${D('information',"Information annuelle")}</span><span class="val">Le créancier professionnel informe chaque année du montant restant dû</span></div>
+      <div class="ligne"><span class="cle">${D('recours_caution',"Recours")}</span><span class="val">La caution qui a payé dispose d'un recours personnel et d'un recours subrogatoire</span></div>
+    </div>
+  </div>
+</section>`},{"t":"Le panorama des sûretés réelles","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 5 · Sûretés réelles</div><h1>Le panorama des sûretés réelles</h1><div class="sst">Mobilières et immobilières</div>
+  <div class="corps">
+    <div class="colonnes">
+      <div class="col">
+        <div class="chapeau">${D('mobilieres',"Mobilières")}</div>
+        <div class="liste">
+          <div class="ligne"><span class="cle">${D('gage',"Gage")}</span><span class="val">Avec ou sans dépossession. Publication au registre</span></div>
+          <div class="ligne"><span class="cle">${D('nant_creances',"Nantissement de créances")}</span><span class="val">Affectation d'une créance détenue sur un tiers</span></div>
+          <div class="ligne"><span class="cle">${D('nant_fonds',"Nantissement de fonds de commerce")}</span><span class="val">Publié au greffe du tribunal de commerce</span></div>
+          <div class="ligne"><span class="cle">${D('reserve',"Réserve de propriété")}</span><span class="val">Très efficace en procédure collective — revendication du bien</span></div>
+          <div class="ligne"><span class="cle">${D('fiducie',"Fiducie-sûreté")}</span><span class="val">Transfert dans un patrimoine fiduciaire. Puissante mais lourde</span></div>
+        </div>
+      </div>
+      <div class="col fonce">
+        <div class="chapeau">${D('immobilieres',"Immobilières")}</div>
+        <div class="liste">
+          <div class="ligne"><span class="cle">${D('hyp_conv',"Hypothèque conventionnelle")}</span><span class="val">Acte notarié et publication au service de la publicité foncière</span></div>
+          <div class="ligne"><span class="cle">${D('hyp_legale',"Hypothèque légale spéciale")}</span><span class="val">Par la loi, pour le vendeur, le prêteur de deniers, le copartageant, le syndicat de copropriétaires</span></div>
+          <div class="ligne"><span class="cle">${D('hyp_jud',"Hypothèque judiciaire conservatoire")}</span><span class="val">Mesure conservatoire sur autorisation du juge de l'exécution</span></div>
+          <div class="ligne"><span class="cle">${D('hyp_preteur',"Hypothèque légale du prêteur")}</span><span class="val">Remplace le privilège de prêteur de deniers depuis le 1er janvier 2022</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`},{"t":"Épreuve 7 — Quelle sûreté ?","init":"suretes","h":`
+<section class="slide">
+  <div class="haut">Activité · Séquence 5 · Épreuve 7 du championnat</div><h1>Quelle sûreté pour quelle situation ?</h1><div class="sst">Six scénarios · 2 points par scénario correctement justifié</div>
+  <div class="corps" id="zoneSuretes"></div>
+</section>`},{"t":"Séquence 6","init":"","h":`<section class="slide transition"><div class="eti">TMK Performances</div><h1>Séquence 6</h1><div class="sst">Sociétés commerciales et clôture · 15h50 — 16h30</div></section>`},{"t":"Les principales formes sociales","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 6 · Sociétés commerciales</div><h1>Les principales formes sociales</h1><div class="sst">Tableau comparatif synthétique</div>
+  <div class="corps">
+    <table class="comp">
+      <tr><th>Critère</th><th>${D('sarl',"SARL / EURL")}</th><th>${D('sas',"SAS / SASU")}</th><th>${D('sa',"SA")}</th><th>${D('snc',"SNC")}</th></tr>
+      <tr><td>Associés min.</td><td>1 (EURL)</td><td>1 (SASU)</td><td>2 (7 si cotée)</td><td>2</td></tr>
+      <tr><td>${D('capital',"Capital min.")}</td><td>1 €</td><td>1 €</td><td>37 000 €</td><td>1 €</td></tr>
+      <tr><td>${D('responsabilite',"Responsabilité")}</td><td>${D('limitee',"Limitée")}</td><td>${D('limitee',"Limitée")}</td><td>${D('limitee',"Limitée")}</td><td>${D('illimitee',"Illimitée et solidaire")}</td></tr>
+      <tr><td>Direction</td><td>Gérant</td><td>Président</td><td>PDG ou directoire</td><td>Associés / gérant</td></tr>
+      <tr><td>${D('liberte',"Liberté statut.")}</td><td>Modérée</td><td>Très grande</td><td>Encadrée</td><td>Modérée</td></tr>
+      <tr><td>${D('regime_fiscal',"Régime fiscal")}</td><td>IS (IR par défaut pour l'EURL d'une personne physique)</td><td>IS (défaut)</td><td>IS</td><td>IR (défaut)</td></tr>
+      <tr><td>Idéal pour</td><td>PME familiale</td><td>Start-up</td><td>Grand groupe</td><td>Pros associés</td></tr>
+    </table>
+    <div class="pied2"><b>Depuis le 15 mai 2022 :</b> ${D('ei',"l'entrepreneur individuel")} bénéficie automatiquement de la séparation
+      entre patrimoine professionnel et patrimoine personnel.</div>
+  </div>
+</section>`},{"t":"Responsabilité des dirigeants","init":"","h":`
+<section class="slide">
+  <div class="haut">Séquence 6 · Responsabilité des dirigeants</div><h1>Quand poursuivre le dirigeant personnellement ?</h1><div class="sst">Les actions ouvertes en procédure collective</div>
+  <div class="corps">
+    <div class="liste bord">
+      <div class="ligne"><span class="cle">${D('insuffisance',"Insuffisance d'actif")}</span><span class="val">Art. L. 651-2 C. com. — le liquidateur agit contre les dirigeants dont les fautes de gestion ont contribué à l'insuffisance d'actif</span></div>
+      <div class="ligne"><span class="cle">${D('faillite_perso',"Faillite personnelle")}</span><span class="val">Art. L. 653-3 et s. — sanction professionnelle : interdiction de gérer, diriger ou contrôler</span></div>
+      <div class="ligne"><span class="cle">${D('obligation_dettes',"Obligation aux dettes sociales")}</span><span class="val">Spécifique à la SNC — les créanciers agissent directement contre les associés après mise en demeure de la société</span></div>
+      <div class="ligne"><span class="cle">${D('extension',"Extension de procédure")}</span><span class="val">Confusion de patrimoine ou fictivité : la procédure collective est étendue au dirigeant</span></div>
+    </div>
+  </div>
+</section>`},{"t":"Épreuve 8 — QCM final","init":"qcmfinal","h":`
+<section class="slide">
+  <div class="haut">Évaluation finale · Épreuve 8 du championnat</div><h1><span id='qfTitre'>QCM final</span></h1><div class="sst">15 questions · le QCM est d'abord passé en individuel et ramassé, puis corrigé ici en équipes</div>
+  <div class="corps" id="zoneQcmFinal"></div>
+</section>`},{"t":"Clôture et podium","init":"podium","h":`
+<section class="slide">
+  <div class="haut">Clôture</div><h1>Le podium du championnat</h1><div class="sst">Reportez les scores sur le tableau si vous l'avez affiché</div>
+  <div class="corps">
+    <div id="zonePodium"></div>
+    <div class="pied2"><b>Le dossier 2026-118.</b> Aurait-on pu récupérer les 21 600 € ? Un porte-parole par équipe, une minute.
+      Réponse attendue : oui, par l'une ou l'autre voie. Soit une clause de réserve de propriété écrite au plus tard à la livraison,
+      et la revendication de la fraiseuse dans les 3 mois de la publication du jugement ; soit une saisie-attribution pratiquée
+      avant la cessation des paiements. Aujourd'hui : déclarer 21 600 € avant le 14 janvier 2026.</div>
+    <div class="lab">Prochaines étapes</div>
+    <ul class="puces">
+      <li>Rendu du livret stagiaire et accès au MOOC sous 48 heures</li>
+      <li>Le parcours MOOC Recouvrement dans le LMS : sept MOOCs à suivre à votre rythme</li>
+      <li>Vos questions pendant le parcours : le parking à questions, auquel l'avocat répond par écrit</li>
+    </ul>
+    <p class="consigne">Faire remplir la page feedback du cahier d'exercices, distribuer la feuille de présence, et relire le parking à questions devant le groupe.</p>
+  </div>
+</section>`}];
+/* ===================== état ===================== */
+let equipes = ["Équipe 1","Équipe 2","Équipe 3","Équipe 4"];
+let courante = 0;
+
+const BAREME = {ep1:10, ep2:10, ep3:16, ep4:10, ep5:10, ep6:10, ep7:12, ep8:15};
+
+/* réponses des quiz : REP[ep][question] = [choix par équipe] ; VAL[ep] = questions validées */
+const REP = {ep1:{}, ep4:{}, ep8:{}, duel:{}};
+const ORD = {ep1:{}};
+const VAL = {ep1:{}, ep4:{}, ep8:{}, duel:{}};
+const IDX = {ep1:0, ep4:0, ep8:0, duel:0};
+/* points manuels : MAN[ep] = [[t0,t1,t2,t3] par item] */
+const MAN = {ep2:null, ep3:null, ep5:null, ep6:null, ep7:null};
+
+
+function tableauVide(n){ return Array.from({length:n}, () => [0,0,0,0]); }
+function initMan(ep, n){ if(!MAN[ep]) MAN[ep] = tableauVide(n); return MAN[ep]; }
+
+function pointsQuiz(ep, questions, champBonne){
+  const p = [0,0,0,0];
+  Object.keys(VAL[ep]).forEach(q => {
+    const rep = REP[ep][q] || [];
+    for(let t=0;t<4;t++) if(rep[t] === questions[q][champBonne]) p[t]++;
+  });
+  return p;
+}
+function pointsMan(ep){
+  const p = [0,0,0,0];
+  if(!MAN[ep]) return p;
+  MAN[ep].forEach(l => { for(let t=0;t<4;t++) p[t] += l[t]; });
+  return p;
+}
+function totalEquipe(t){
+  const j = pointsQuiz('ep1', DON.quizJur, 'j')[t];
+  const b = pointsQuiz('ep4', DON.qcmBilan, 'b')[t];
+  const f = pointsQuiz('ep8', DON.qcmFinal, 'b')[t];
+  const d = pointsQuiz('duel', DON.duel, 'b')[t];
+  return j + b + f + d + pointsMan('ep2')[t] + pointsMan('ep3')[t] + pointsMan('ep5')[t]
+           + pointsMan('ep6')[t] + pointsMan('ep7')[t];
+}
+function majScores(){
+  document.getElementById('scores').innerHTML = equipes.map((n,i) =>
+    `<div class="e"><div class="n">${E(n)}</div><div class="p">${totalEquipe(i)}<span style="font-size:11px;font-weight:400"> pts</span></div></div>`).join('');
+}
+function afficherScores(){
+  document.getElementById('scores').classList.add('visible');
+  document.body.classList.add('avecScores');
+  majScores();
+}
+
+/* ===================== navigation ===================== */
+function rendre(){
+  const s = document.getElementById('scene');
+  s.innerHTML = SLIDES[courante].h;
+  document.getElementById('numslide').textContent = `${courante+1} / ${SLIDES.length}`;
+  document.getElementById('progression').style.width = ((courante+1)/SLIDES.length*100)+'%';
+  document.querySelectorAll('.def').forEach(b => b.addEventListener('click', () => ouvrirDef(b.dataset.def)));
+  const init = SLIDES[courante].init;
+  if(init && INITS[init]) INITS[init]();
+  majScores();
+}
+function aller(i){ if(i<0||i>=SLIDES.length) return; courante = i; rendre(); }
+function suivant(){ aller(courante+1); }
+function precedent(){ aller(courante-1); }
+
+document.addEventListener('keydown', e => {
+  if(document.getElementById('voile').classList.contains('ouvert')){ if(e.key==='Escape') fermerDef(); return; }
+  if(e.target.tagName === 'INPUT') return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); suivant(); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); precedent(); }
+  else if(e.key==='s'||e.key==='S'){
+    const v = document.getElementById('scores').classList.toggle('visible');
+    document.body.classList.toggle('avecScores', v);
+  }
+  else if(e.key==='Escape') basculerSommaire();
+});
+function basculerSommaire(){
+  const som = document.getElementById('sommaire');
+  if(!som.classList.contains('ouvert')){
+    som.innerHTML = '<h2>Sommaire</h2><div class="g">' + SLIDES.map((s,i) =>
+      `<button class="v" onclick="aller(${i});basculerSommaire()"><div class="n">${i+1}</div>${E(s.t)}</button>`).join('') + '</div>';
+  }
+  som.classList.toggle('ouvert');
+}
+
+/* ===================== popups ===================== */
+function ouvrirDef(cle){
+  const d = DEFS[cle]; if(!d) return;
+  document.getElementById('popCat').textContent = d.cat;
+  document.getElementById('popTitre').textContent = d.titre;
+  let h = d.txt.map(t => `<p>${t}</p>`).join('');
+  if(d.dire) h += `<div class="dire noteform">${d.dire}</div>`;
+  if(d.alerte) h += `<div class="alerte noteform"><b>Note de l'intervenant.</b> ${d.alerte}</div>`;
+  document.getElementById('popContenu').innerHTML = h;
+  document.getElementById('voile').classList.add('ouvert');
+}
+function fermerDef(){ document.getElementById('voile').classList.remove('ouvert'); }
+
+/* ===================== équipes ===================== */
+function enregistrerEquipes(){
+  equipes = [0,1,2,3].map(i => document.getElementById('eq'+i).value.trim() || ('Équipe '+(i+1)));
+  afficherScores();
+  document.getElementById('aideEq').textContent = "Équipes enregistrées. Touche S pour masquer le bandeau.";
+}
+INITS = {};
+INITS.setup = function(){ [0,1,2,3].forEach(i => document.getElementById('eq'+i).value = equipes[i]); };
+
+/* ===================== moteur cartons (QCM et duel) ===================== */
+function jetons(ep, cle, etape){
+  return equipes.map((n,i) =>
+    `<button class="jeton" data-etape="${etape}" data-cle="${cle}" data-eq="${i}" title="${E(n)}"
+      onclick="choisirCarton('${ep}','${etape}','${cle}',${i})">É${i+1}</button>`).join('');
+}
+function ligneCarton(ep, cle, lib, etape, grand){
+  return `<div class="qligne" data-etape="${etape}" data-cle="${cle}"><span class="lib">${lib}</span>
+          <span class="jetons">${jetons(ep, cle, etape)}</span></div>`;
+}
+const LETTRES = ['a','b','c','d'];
+
+function moteurCartons(ep, questions, zone, titreId, libelleTitre){
+  const q = IDX[ep], Q = questions[q];
+  if(!REP[ep][q]) REP[ep][q] = [null,null,null,null];
+  const rep = REP[ep][q], valide = !!VAL[ep][q];
+  const opts = Q.o || ['Vrai','Faux'];
+  document.getElementById(titreId).textContent = `${libelleTitre} — question ${q+1} sur ${questions.length}`;
+  document.getElementById(zone).innerHTML = `
+    <div class="enonce"><div class="num">${q+1}</div><div class="txt">${E(Q.e)}</div></div>
+    <div class="liste bord grand">${opts.map((o,i) =>
+      ligneCarton(ep, i, (opts.length>2 ? LETTRES[i]+') ' : '') + E(o), 'q')).join('')}</div>
+    <div class="barre">
+      <button class="btn" id="btV_${ep}" onclick="validerCartons('${ep}')">Valider et corriger</button>
+      <span class="aide" id="aideC_${ep}"></span>
+      <button class="btn secondaire" onclick="questionSuivante('${ep}', ${questions.length})">
+        ${q === questions.length-1 ? "Terminer l'épreuve" : "Question suivante"}</button>
+    </div>
+    <div class="correction masquee" id="corr_${ep}">
+      <div class="rep">Réponse attendue : ${E(opts[Q.b])}</div><div class="just">${E(Q.just)}</div></div>`;
+  rafraichirCartons(ep, questions);
+  if(valide) peindreCartons(ep, questions);
+}
+function choisirCarton(ep, etape, cle, eq){
+  const q = IDX[ep];
+  if(VAL[ep][q]) return;
+  const rep = REP[ep][q];
+  rep[eq] = (rep[eq] === +cle) ? null : +cle;
+  rafraichirCartons(ep, DONQ(ep));
+}
+function DONQ(ep){
+  return ep === 'ep4' ? DON.qcmBilan : ep === 'ep8' ? DON.qcmFinal : DON.duel;
+}
+function rafraichirCartons(ep, questions){
+  const q = IDX[ep], rep = REP[ep][q];
+  document.querySelectorAll(`#zone_${ep} .jeton, .jeton`).forEach(b => {
+    if(b.dataset.etape !== 'q') return;
+    b.classList.toggle('actif', rep[+b.dataset.eq] === +b.dataset.cle);
+  });
+  const complet = rep.every(v => v !== null);
+  const bt = document.getElementById('btV_'+ep);
+  if(bt){ bt.disabled = !complet || !!VAL[ep][q]; }
+  const aide = document.getElementById('aideC_'+ep);
+  if(aide) aide.textContent = VAL[ep][q] ? "Réponses figées." :
+    (complet ? "Les quatre équipes sont positionnées." : `${rep.filter(v=>v!==null).length} équipe(s) sur 4.`);
+}
+function validerCartons(ep){
+  const questions = DONQ(ep), q = IDX[ep];
+  VAL[ep][q] = true;
+  peindreCartons(ep, questions);
+  afficherScores();
+}
+function peindreCartons(ep, questions){
+  const q = IDX[ep], Q = questions[q], rep = REP[ep][q];
+  document.querySelectorAll('.qligne[data-etape="q"]').forEach(l => {
+    if(+l.dataset.cle === Q.b) l.classList.add('bonne');
+  });
+  document.querySelectorAll('.jeton[data-etape="q"]').forEach(b => {
+    b.disabled = true;
+    if(rep[+b.dataset.eq] === +b.dataset.cle) b.classList.add(+b.dataset.cle === Q.b ? 'juste' : 'faux');
+  });
+  document.getElementById('corr_'+ep).classList.remove('masquee');
+  const bt = document.getElementById('btV_'+ep); if(bt) bt.disabled = true;
+  const aide = document.getElementById('aideC_'+ep); if(aide) aide.textContent = "Réponses figées.";
+}
+function questionSuivante(ep, n){
+  if(IDX[ep] === n-1){ suivant(); return; }
+  IDX[ep]++; rendre();
+}
+INITS.qcmbilan = () => moteurCartons('ep4', DON.qcmBilan, 'zoneQcmBilan', 'qbTitre', 'QCM bilan de la matinée');
+INITS.qcmfinal = () => moteurCartons('ep8', DON.qcmFinal, 'zoneQcmFinal', 'qfTitre', 'QCM final');
+
+/* ===================== épreuve 1 : ordre puis juridiction ===================== */
+const ORDRES = [["J","Ordre judiciaire"],["A","Ordre administratif"]];
+const JUR = {J:[["tj","Tribunal judiciaire (TJ)"],["tc","Tribunal de commerce (TC)"],["cph","Conseil de prud'hommes (CPH)"],
+                ["cor","Tribunal correctionnel"],["ca","Cour d'appel (CA)"],["cas","Cour de cassation"]],
+             A:[["ta","Tribunal administratif (TA)"],["caa","Cour administrative d'appel (CAA)"],["ce","Conseil d'État"]],
+             X:[["tdc","Tribunal des conflits"]]};
+INITS.quizjur = function(){
+  const q = IDX.ep1, Q = DON.quizJur[q];
+  if(!REP.ep1[q]) REP.ep1[q] = [null,null,null,null];
+  if(!ORD.ep1[q]) ORD.ep1[q] = [null,null,null,null];
+  const valide = !!VAL.ep1[q];
+  document.getElementById('qjTitre').textContent = `Quelle juridiction pour quel litige ? — cas ${q+1} sur ${DON.quizJur.length}`;
+  const lg = (cle,lib,et) => `<div class="qligne" data-etape="${et}" data-cle="${cle}"><span class="lib">${lib}</span>
+     <span class="jetons">${equipes.map((n,i)=>`<button class="jeton" data-etape="${et}" data-cle="${cle}" data-eq="${i}"
+     title="${E(n)}" onclick="choisirJur('${et}','${cle}',${i})">É${i+1}</button>`).join('')}</span></div>`;
+  document.getElementById('zoneQuizJur').innerHTML = `
+    <div class="enonce"><div class="num">${q+1}</div><div class="txt">${E(Q.e)}</div></div>
+    <div class="etape grand" id="et1"><h3>Étape 1 — Quel ordre de juridiction ?</h3>
+      <div class="liste bord">${ORDRES.map(o=>lg(o[0],o[1],'1')).join('')}</div>
+      <div class="barre"><button class="btn" id="bt2" onclick="passerEtape2()">Afficher les juridictions</button>
+        <span class="aide" id="aide1"></span></div></div>
+    <div class="etape masquee" id="et2"><h3>Étape 2 — Quelle juridiction précisément ?</h3>
+      <div class="colonnes">
+        <div><div class="chapeau petitchap">Ordre judiciaire</div><div class="liste">${JUR.J.map(x=>lg(x[0],x[1],'2')).join('')}</div></div>
+        <div><div class="chapeau petitchap">Ordre administratif</div><div class="liste">${JUR.A.map(x=>lg(x[0],x[1],'2')).join('')}</div>
+             <div class="chapeau petitchap" style="margin-top:10px">Entre les deux ordres</div>
+             <div class="liste">${JUR.X.map(x=>lg(x[0],x[1],'2')).join('')}</div></div>
+      </div>
+      <div class="barre"><button class="btn" id="btVjur" onclick="validerJur()">Valider et corriger</button>
+        <span class="aide" id="aide2"></span>
+        <button class="btn secondaire" onclick="questionSuivanteJur()">
+          ${q === DON.quizJur.length-1 ? "Terminer l'épreuve" : "Cas suivant"}</button></div></div>
+    <div class="correction masquee" id="corrJur">
+      <div class="rep">Réponse attendue : ${E(Q.r)}</div><div class="just">${E(Q.just)}</div></div>`;
+  rafraichirJur();
+  if(valide){ document.getElementById('et2').classList.remove('masquee'); peindreJur(); }
+};
+function choisirJur(etape, cle, eq){
+  const q = IDX.ep1; if(VAL.ep1[q]) return;
+  const t = (etape === '1') ? ORD.ep1[q] : REP.ep1[q];
+  t[eq] = (t[eq] === cle) ? null : cle;
+  rafraichirJur();
+}
+function rafraichirJur(){
+  const q = IDX.ep1;
+  ['1','2'].forEach(et => {
+    const t = (et === '1') ? ORD.ep1[q] : REP.ep1[q];
+    document.querySelectorAll(`.jeton[data-etape="${et}"]`).forEach(b =>
+      b.classList.toggle('actif', t[+b.dataset.eq] === b.dataset.cle));
+    const complet = t.every(v => v !== null);
+    const bt = document.getElementById(et === '1' ? 'bt2' : 'btVjur');
+    if(bt) bt.disabled = !complet || !!VAL.ep1[q];
+    const aide = document.getElementById(et === '1' ? 'aide1' : 'aide2');
+    if(aide) aide.textContent = complet ? "Les quatre équipes sont positionnées."
+                                        : `${t.filter(v=>v!==null).length} équipe(s) sur 4.`;
+  });
+}
+function passerEtape2(){
+  document.getElementById('et2').classList.remove('masquee');
+  document.getElementById('bt2').disabled = true;
+  document.querySelectorAll('.jeton[data-etape="1"]').forEach(b => b.disabled = true);
+}
+function validerJur(){
+  const q = IDX.ep1; VAL.ep1[q] = true; peindreJur(); afficherScores();
+}
+function peindreJur(){
+  const q = IDX.ep1, Q = DON.quizJur[q];
+  document.querySelectorAll('.qligne[data-etape="2"]').forEach(l => { if(l.dataset.cle === Q.j) l.classList.add('bonne'); });
+  if(Q.o) document.querySelectorAll('.qligne[data-etape="1"]').forEach(l => { if(l.dataset.cle === Q.o) l.classList.add('bonne'); });
+  document.querySelectorAll('.jeton').forEach(b => b.disabled = true);
+  document.querySelectorAll('.jeton[data-etape="2"]').forEach(b => {
+    if(REP.ep1[q][+b.dataset.eq] === b.dataset.cle) b.classList.add(b.dataset.cle === Q.j ? 'juste' : 'faux'); });
+  document.querySelectorAll('.jeton[data-etape="1"]').forEach(b => {
+    if(ORD.ep1[q][+b.dataset.eq] !== b.dataset.cle) return;
+    b.classList.add(!Q.o ? 'juste' : (b.dataset.cle === Q.o ? 'juste' : 'faux')); });
+  document.getElementById('corrJur').classList.remove('masquee');
+  document.getElementById('btVjur').disabled = true;
+}
+function questionSuivanteJur(){
+  if(IDX.ep1 === DON.quizJur.length-1){ suivant(); return; }
+  IDX.ep1++; rendre();
+}
+
+/* ===================== moteur points manuels ===================== */
+function grillePoints(ep, items, max, zone, avecCorrige){
+  initMan(ep, items.length);
+  const l = MAN[ep];
+  document.getElementById(zone).innerHTML = `
+   <table class="grille">
+     <tr><th>${avecCorrige ? 'Question' : 'Critère'}</th>${equipes.map(n=>`<th>${E(n)}</th>`).join('')}</tr>
+     ${items.map((it,i)=>`<tr>
+        <td>${E(it.lib || it.q)}
+          ${avecCorrige ? `<br><button class="reveler" onclick="basculerCorrige(${i})">Afficher la réponse</button>
+             <div class="corrige" id="cor_${i}">${E(it.r || it.cor || '')}${it.piege ? ' — <i>'+E(it.piege)+'</i>' : ''}</div>` : ''}
+        </td>
+        ${equipes.map((n,t)=>`<td><span class="stepper">
+           <button onclick="pointer('${ep}',${i},${t},-1,${max})">−</button>
+           <span class="v" id="v_${ep}_${i}_${t}">${l[i][t]}</span>
+           <button onclick="pointer('${ep}',${i},${t},1,${max})">+</button></span></td>`).join('')}
+      </tr>`).join('')}
+     <tr class="tot"><td>Total de l'épreuve</td>${equipes.map((n,t)=>`<td id="tot_${ep}_${t}">${pointsMan(ep)[t]}</td>`).join('')}</tr>
+   </table>`;
+}
+function pointer(ep, i, t, d, max){
+  const v = Math.max(0, Math.min(max, MAN[ep][i][t] + d));
+  MAN[ep][i][t] = v;
+  document.getElementById(`v_${ep}_${i}_${t}`).textContent = v;
+  const tot = pointsMan(ep);
+  for(let k=0;k<4;k++){ const c = document.getElementById(`tot_${ep}_${k}`); if(c) c.textContent = tot[k]; }
+  afficherScores();
+}
+function basculerCorrige(i){ document.getElementById('cor_'+i).classList.toggle('ouvert'); }
+
+INITS.memory = () => grillePoints('ep2', [{lib:"Paires reconstituées"}], 10, 'zoneMemory', false);
+INITS.justeprix = function(){
+  grillePoints('ep3', DON.justePrix, 2, 'zoneJustePrix', true);
+  document.getElementById('zoneJustePrix').insertAdjacentHTML('beforeend',
+    `<div class="pied2"><b>Comment jouer.</b> Annoncez la question, laissez quinze secondes, chaque équipe écrit son chiffre
+     sur une ardoise et tout le monde retourne au top. Chiffre exact : 2 points. Chiffre le plus proche : 1 point.</div>`);
+};
+INITS.bocal = () => grillePoints('ep6', DON.bocal, 2, 'zoneBocal', false);
+INITS.suretes = function(){
+  grillePoints('ep7', DON.suretes, 2, 'zoneSuretes', true);
+  document.getElementById('zoneSuretes').insertAdjacentHTML('beforeend',
+    `<div class="pied2"><b>Plusieurs sûretés peuvent se combiner :</b> c'est la justification qui départage, pas la seule réponse.
+     Faites remplir la question 4 du dossier 2026-118 juste après.</div>`);
+};
+
+/* ===================== épreuve 5 : chasse au TAEG puis duel ===================== */
+INITS.ep5 = function(){
+  const q = IDX.duel, Q = DON.duel[q];
+  if(!REP.duel[q]) REP.duel[q] = [null,null,null,null];
+  document.getElementById('ep5Titre').textContent = `Chasse au TAEG et duel LOA / LLD — affirmation ${q+1} sur ${DON.duel.length}`;
+  document.getElementById('zoneEp5').innerHTML = `
+    <div class="lab">Première manche — chasse au TAEG · 1 point par contrat à la première équipe qui le localise</div>
+    <div id="zoneChasse"></div>
+    <div class="lab" style="margin-top:18px">Seconde manche — duel LOA / LLD · cartons Vrai et Faux</div>
+    <div id="zoneDuel"></div>`;
+  grillePoints('ep5', DON.chasse, 1, 'zoneChasse', false);
+  const lg = (cle,lib) => `<div class="qligne" data-etape="q" data-cle="${cle}"><span class="lib">${lib}</span>
+     <span class="jetons">${equipes.map((n,i)=>`<button class="jeton" data-etape="q" data-cle="${cle}" data-eq="${i}"
+     title="${E(n)}" onclick="choisirCarton('duel','q','${cle}',${i})">É${i+1}</button>`).join('')}</span></div>`;
+  document.getElementById('zoneDuel').innerHTML = `
+    <div class="enonce"><div class="num">${q+1}</div><div class="txt">${E(Q.e)}</div></div>
+    <div class="liste bord grand">${lg(0,'Vrai')}${lg(1,'Faux')}</div>
+    <div class="barre"><button class="btn" id="btV_duel" onclick="validerCartons('duel')">Valider et corriger</button>
+      <span class="aide" id="aideC_duel"></span>
+      <button class="btn secondaire" onclick="questionSuivante('duel', ${DON.duel.length})">
+        ${q === DON.duel.length-1 ? "Terminer l'épreuve" : "Affirmation suivante"}</button></div>
+    <div class="correction masquee" id="corr_duel"><div class="rep">Réponse attendue : ${Q.b === 0 ? 'Vrai' : 'Faux'}</div>
+      <div class="just">${E(Q.just)}</div></div>`;
+  rafraichirCartons('duel', DON.duel);
+  if(VAL.duel[q]) peindreCartons('duel', DON.duel);
+};
+
+/* ===================== chronologie ===================== */
+const CHRONO = {rep:["","","",""], revele:false};
+INITS.chrono = function(){
+  const z = document.getElementById('zoneChrono');
+  z.innerHTML = `
+    <div class="lab">L'ordre proposé par chaque équipe</div>
+    <p class="aide" style="margin-bottom:8px">Saisissez les numéros dans l'ordre annoncé, séparés par des espaces.</p>
+    ${equipes.map((n,i)=>`<div class="chrsaisie">
+       <span class="nomeq">${E(n)}</span>
+       <input id="chr_${i}" maxlength="30" placeholder="ex. 6 3 1 4 7 8 2 5" value="${E(CHRONO.rep[i])}"
+              oninput="CHRONO.rep[${i}]=this.value">
+       <span class="verdict" id="vch_${i}"></span></div>`).join('')}
+    <div class="barre">
+      <button class="btn" onclick="revelerChrono()" id="btChrono">Comparer avec l'ordre attendu</button>
+    </div>
+    <div class="masquee" id="ordreAttendu"></div>`;
+  if(CHRONO.revele) peindreChrono();
+};
+function revelerChrono(){ CHRONO.revele = true; peindreChrono(); }
+function peindreChrono(){
+  const att = DON.chronoOrdre;
+  document.querySelectorAll('.chr').forEach(l => {
+    const rang = att.indexOf(+l.dataset.num) + 1;
+    l.classList.add('reveal');
+    l.querySelector('.num').innerHTML = `${l.dataset.num} <span class="rg">→ ${rang}</span>`;
+  });
+  const zo = document.getElementById('ordreAttendu');
+  zo.classList.remove('masquee');
+  zo.innerHTML = `<div class="pied2" style="margin-top:14px"><b>Ordre attendu :</b>
+     <span class="suite">${att.join(' · ')}</span><br>
+     Échéance dépassée · relance amiable · mise en demeure · titre exécutoire · saisie-attribution ·
+     cessation des paiements · jugement d'ouverture · déclaration de créance.</div>`;
+  equipes.forEach((n,i) => {
+    const saisie = (CHRONO.rep[i] || '').split(/[^0-9]+/).filter(x => x !== '').map(Number);
+    const v = document.getElementById('vch_'+i);
+    if(!v) return;
+    if(!saisie.length){ v.innerHTML = '<span class="gris">—</span>'; return; }
+    let bons = 0;
+    v.innerHTML = saisie.map((x,p) => {
+      const ok = att[p] === x; if(ok) bons++;
+      return `<span class="${ok ? 'ok' : 'ko'}">${x}</span>`;
+    }).join('') + ` <span class="gris">${bons}/8</span>`;
+  });
+  const bt = document.getElementById('btChrono'); if(bt) bt.disabled = true;
+}
+
+/* ===================== podium ===================== */
+INITS.podium = function(){
+  afficherScores();
+  const cl = equipes.map((n,i)=>({n, p: totalEquipe(i)})).sort((a,b)=>b.p-a.p);
+  const max = Object.values(BAREME).reduce((a,b)=>a+b,0);
+  document.getElementById('zonePodium').innerHTML = `<div class="podium">` + cl.map((e,r)=>
+    `<div class="place ${r===0?'premier':''}"><div class="rang">${r+1}${r===0?'re':'e'} place</div>
+     <div class="nom">${E(e.n)}</div><div class="pts">${e.p}<span style="font-size:15px;color:var(--gris-moyen)"> / ${max}</span></div></div>`
+    ).join('') + `</div>`;
+};
+
+/* ===================== démarrage ===================== */
+rendre();
+
+</script>
+<script>document.addEventListener('keydown',function(e){var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;if(e.key==='f'||e.key==='F'){document.body.classList.toggle('mode-form');}});document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='badgeForm';b.textContent='Notes intervenant affichées (touche F)';document.body.appendChild(b);});</script></body>
+</html>
