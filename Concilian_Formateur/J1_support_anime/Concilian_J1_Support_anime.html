@@ -222,6 +222,21 @@ table.comp td:first-child{font-style:italic;color:var(--prune)}
 .place .pts{font-size:30px;font-weight:700;color:var(--prune)}
 
 .petitchap{font-size:13px !important;letter-spacing:1.5px;text-transform:uppercase;padding:6px !important}
+
+.cm-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cm-br{border:1px solid var(--rose-clair);border-top:4px solid var(--prune);padding:10px 12px;background:#fff}
+.cm-br .t{font-size:15px;font-weight:700;color:var(--prune-fonce);margin-bottom:7px}
+.cm-br .saisie{display:flex;gap:6px}
+.cm-br input{flex:1;min-width:0;padding:7px 9px;border:1.5px solid var(--rose);border-radius:4px;font-size:15px;font-family:inherit}
+.cm-br input:focus{outline:none;border-color:var(--prune)}
+.cm-br .plus{background:var(--prune);color:#fff;border:none;border-radius:4px;width:34px;font-size:18px;font-weight:700;cursor:pointer}
+.cm-puces{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;min-height:26px}
+.cm-puce{background:var(--rose-clair);color:var(--prune-fonce);border-radius:12px;padding:3px 6px 3px 10px;font-size:13.5px;display:inline-flex;align-items:center;gap:4px}
+.cm-puce button{border:none;background:none;color:var(--gris-moyen);cursor:pointer;font-size:14px;line-height:1;padding:0 2px}
+.cm-puce button:hover{color:var(--rouge)}
+.cm-vide{font-size:12px;color:var(--gris-moyen);font-style:italic}
+#cmCarte{width:100%;height:auto;display:block;max-height:calc(100vh - 290px)}
+body.avecScores #cmCarte{max-height:calc(100vh - 340px)}
 </style>
 <style>.noteform{display:none}body.mode-form .noteform{display:block}#badgeForm{position:fixed;right:10px;bottom:8px;font:600 11px sans-serif;background:#c8a96b;color:#0d2b56;padding:3px 8px;border-radius:3px;display:none;z-index:9999}body.mode-form #badgeForm{display:block}</style></head>
 <body>
@@ -1580,19 +1595,10 @@ const SLIDES = [{"t":"Couverture","init":"","h":`
       (3 novembre 2025), mais elle suit la date de cessation des paiements (1er septembre 2025) : elle tombe en période suspecte
       et peut être annulée si DUPONT connaissait la cessation des paiements. Faites remplir les questions 1, 2 et 2 bis du dossier 2026-118.</div>
   </div>
-</section>`},{"t":"Séquence 3","init":"","h":`<section class="slide transition"><div class="eti">TMK Performances</div><h1>Séquence 3</h1><div class="sst">Synthèse de la matinée · 12h10 — 12h30</div></section>`},{"t":"Carte mentale collective","init":"","h":`
+</section>`},{"t":"Séquence 3","init":"","h":`<section class="slide transition"><div class="eti">TMK Performances</div><h1>Séquence 3</h1><div class="sst">Synthèse de la matinée · 12h10 — 12h30</div></section>`},{"t":"Carte mentale collective","init":"carte","h":`
 <section class="slide">
   <div class="haut">Séquence 3 · Synthèse matinée</div><h1>Carte mentale collective</h1><div class="sst">Reconstruisons ensemble les notions du matin</div>
-  <div class="corps">
-    <div class="mental">
-      <div class="centre">Le droit du<br>recouvrement</div>
-      <div class="branches">
-        <div class="br">Branches du droit</div><div class="br">Sources du droit</div><div class="br">Organisation judiciaire</div>
-        <div class="br">Lexique de la créance</div><div class="br">Procédures de recouvrement</div><div class="br">Procédures collectives</div>
-      </div>
-    </div>
-    <div class="pied2">À chaque branche, citez deux termes ou concepts vus ce matin — réponse collective au paperboard.</div>
-  </div>
+  <div class="corps" id="zoneCarte"></div>
 </section>`},{"t":"Épreuve 4 — QCM bilan de la matinée","init":"qcmbilan","h":`
 <section class="slide">
   <div class="haut">Évaluation · Séquence 3 · Épreuve 4 du championnat</div><h1><span id='qbTitre'>QCM bilan de la matinée</span></h1><div class="sst">10 questions · en équipe, aux cartons · 1 point par bonne réponse</div>
@@ -2219,6 +2225,87 @@ INITS.podium = function(){
      <div class="nom">${E(e.n)}</div><div class="pts">${e.p}<span style="font-size:15px;color:var(--gris-moyen)"> / ${max}</span></div></div>`
     ).join('') + `</div>`;
 };
+
+
+/* ===================== carte mentale collective ===================== */
+const CARTE = {branches:["Branches du droit","Sources du droit","Organisation judiciaire",
+  "Lexique de la créance","Procédures de recouvrement","Procédures collectives"],
+  termes:[[],[],[],[],[],[]], vue:"saisie"};
+INITS.carte = function(){ CARTE.vue === "carte" ? dessinerCarte() : saisieCarte(); };
+function saisieCarte(){
+  CARTE.vue = "saisie";
+  const total = CARTE.termes.reduce((a,t)=>a+t.length,0);
+  document.getElementById('zoneCarte').innerHTML = `
+    <p class="consigne" style="margin-top:0">À chaque branche, saisissez au moins deux termes ou concepts vus ce matin.
+      Tapez le terme puis <b>Entrée</b> (ou <b>+</b>). Un clic sur × retire un terme.</p>
+    <div class="cm-grille">${CARTE.branches.map((b,i)=>`
+      <div class="cm-br"><div class="t">${E(b)}</div>
+        <div class="saisie"><input id="cmIn${i}" maxlength="40" placeholder="Un terme ou un concept"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();ajouterTerme(${i})}">
+          <button class="plus" onclick="ajouterTerme(${i})" title="Ajouter">+</button></div>
+        <div class="cm-puces">${CARTE.termes[i].length ? CARTE.termes[i].map((t,k)=>
+          `<span class="cm-puce">${E(t)}<button onclick="retirerTerme(${i},${k})" title="Retirer">×</button></span>`).join('')
+          : '<span class="cm-vide">Aucun terme pour l\'instant</span>'}</div>
+      </div>`).join('')}
+    </div>
+    <div class="barre">
+      <button class="btn" onclick="dessinerCarte()" ${total ? '' : 'disabled'}>Construire la carte mentale</button>
+      <span class="aide">${total} terme(s) saisi(s) · ${CARTE.termes.filter(t=>t.length>=2).length} branche(s) sur 6 avec au moins deux termes</span>
+    </div>`;
+}
+function ajouterTerme(i){
+  const z = document.getElementById('cmIn'+i);
+  const v = (z.value||'').trim().replace(/\s+/g,' ');
+  if(!v) return;
+  if(!CARTE.termes[i].some(t=>t.toLowerCase()===v.toLowerCase())) CARTE.termes[i].push(v);
+  saisieCarte();
+  const n = document.getElementById('cmIn'+i); if(n) n.focus();
+}
+function retirerTerme(i,k){ CARTE.termes[i].splice(k,1); saisieCarte(); }
+function coupe(t, n){                       /* découpe un libellé en lignes de n caractères au plus */
+  const mots = String(t).split(' '), l = [];
+  let c = '';
+  mots.forEach(m => { if((c+' '+m).trim().length > n && c){ l.push(c); c = m; } else c = (c+' '+m).trim(); });
+  if(c) l.push(c);
+  return l;
+}
+function dessinerCarte(){
+  CARTE.vue = "carte";
+  const W = 1240, H = 640, cx = W/2, cy = H/2;
+  const P = ['#5E1349','#77205C','#8C1E70','#A93E8C','#B5579A','#8A3F78'];
+  const pos = [[-1,0],[-1,1],[-1,2],[1,0],[1,1],[1,2]];   /* gauche / droite, rang */
+  let svg = '';
+  CARTE.branches.forEach((b,i)=>{
+    const [cote, rang] = pos[i];
+    const by = 110 + rang*210, bx = cx + cote*285;
+    const col = P[i];
+    svg += `<path d="M${cx+cote*95},${cy} C${cx+cote*170},${cy} ${bx-cote*120},${by} ${bx-cote*95},${by}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`;
+    const termes = CARTE.termes[i];
+    const pas = Math.min(36, termes.length > 1 ? 180/(termes.length-1) : 0);
+    termes.forEach((t,k)=>{
+      const ty = by + (k - (termes.length-1)/2) * pas;
+      const tx = bx + cote*155;
+      svg += `<path d="M${bx+cote*95},${by} C${bx+cote*125},${by} ${tx-cote*35},${ty} ${tx-cote*8},${ty}" fill="none" stroke="${col}" stroke-width="2" opacity=".55"/>`;
+      svg += `<circle cx="${tx-cote*4}" cy="${ty}" r="4" fill="${col}"/>`;
+      const taille = termes.length > 6 ? 13 : 15;
+      svg += `<text x="${tx+cote*6}" y="${ty+5}" font-size="${taille}" fill="#3C3C3C" text-anchor="${cote<0?'end':'start'}">${E(t.length>34?t.slice(0,33)+'…':t)}</text>`;
+    });
+    if(!termes.length) svg += `<text x="${bx+cote*110}" y="${by+5}" font-size="13" fill="#8A7A85" font-style="italic" text-anchor="${cote<0?'end':'start'}">à compléter</text>`;
+    const lignes = coupe(b, 16);
+    svg += `<rect x="${bx-95}" y="${by-30}" width="190" height="60" rx="10" fill="${col}"/>`;
+    lignes.forEach((l,k)=> svg += `<text x="${bx}" y="${by + 6 + (k-(lignes.length-1)/2)*20}" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">${E(l)}</text>`);
+  });
+  svg += `<ellipse cx="${cx}" cy="${cy}" rx="112" ry="62" fill="#5E1349"/>`;
+  svg += `<text x="${cx}" y="${cy-4}" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">Le droit du</text>`;
+  svg += `<text x="${cx}" y="${cy+22}" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">recouvrement</text>`;
+  const total = CARTE.termes.reduce((a,t)=>a+t.length,0);
+  document.getElementById('zoneCarte').innerHTML = `
+    <svg id="cmCarte" viewBox="0 0 ${W} ${H}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">${svg}</svg>
+    <div class="barre">
+      <button class="btn secondaire" onclick="saisieCarte()">Modifier les saisies</button>
+      <span class="aide">${total} terme(s) · les branches « à compléter » sont celles que le groupe n'a pas encore nourries</span>
+    </div>`;
+}
 
 /* ===================== démarrage ===================== */
 rendre();
