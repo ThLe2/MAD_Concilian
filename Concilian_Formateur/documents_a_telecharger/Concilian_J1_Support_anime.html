@@ -629,7 +629,7 @@ const DEFS = {
    "Elle n'est opposable au débiteur qu'une fois celui-ci informé."
   ],
   "dire": "« C'est ce qui explique qu'un débiteur reçoive un appel d'une société avec laquelle il n'a jamais rien signé. »",
-  "alerte": "Ne détaillez pas les formalités d'opposabilité. Si la question vient, elle va au parking."
+  "alerte": "Ne détaillez pas les formalités d'opposabilité."
  },
  "prescription": {
   "cat": "Notion-pivot",
@@ -1801,9 +1801,8 @@ const SLIDES = [{"t":"Couverture","init":"","h":`
     <ul class="puces">
       <li>Rendu du livret stagiaire et accès au MOOC sous 48 heures</li>
       <li>Le parcours MOOC Recouvrement dans le LMS : sept MOOCs à suivre à votre rythme</li>
-      <li>Vos questions pendant le parcours : le parking à questions, auquel l'avocat répond par écrit</li>
     </ul>
-    <p class="consigne">Faire remplir la page feedback du cahier d'exercices, distribuer la feuille de présence, et relire le parking à questions devant le groupe.</p>
+    <p class="consigne">Faire remplir la page feedback du cahier d'exercices.</p>
   </div>
 </section>`}];
 /* ===================== état ===================== */
@@ -2113,7 +2112,7 @@ INITS.justeprix = function(){
   grillePoints('ep3', DON.justePrix, 2, 'zoneJustePrix', true);
   document.getElementById('zoneJustePrix').insertAdjacentHTML('beforeend',
     `<div class="pied2"><b>Comment jouer.</b> Annoncez la question, laissez quinze secondes, chaque équipe écrit son chiffre
-     sur une ardoise et tout le monde retourne au top. Chiffre exact : 2 points. Chiffre le plus proche : 1 point.</div>`);
+     sur une feuille et tout le monde retourne au top. Chiffre exact : 2 points. Chiffre le plus proche : 1 point.</div>`);
 };
 INITS.bocal = () => grillePoints('ep6', DON.bocal, 2, 'zoneBocal', false);
 INITS.suretes = function(){
