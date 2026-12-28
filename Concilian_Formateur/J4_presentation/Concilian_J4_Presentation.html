@@ -40,7 +40,7 @@ main{flex:1;display:flex;min-height:0}
   display:flex;align-items:center;justify-content:center}
 #filigrane .tuiles{position:absolute;width:200%;height:200%;transform:rotate(-28deg);
   display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
-  gap:78px 130px;opacity:.10;mix-blend-mode:difference}
+  gap:78px 130px;opacity:.16;mix-blend-mode:difference}
 #filigrane span{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;letter-spacing:.5px}
 #coin{position:absolute;right:0;top:0;background:rgba(94,19,73,.62);color:#fff;
   font-size:9.5px;padding:3px 8px;letter-spacing:.3px;pointer-events:none;
@@ -148,7 +148,7 @@ document.querySelector("header .retour").setAttribute("href", "../" + location.s
 const tuiles = document.getElementById("tuiles");
 for (let i = 0; i < 28; i++) {
   const s = document.createElement("span");
-  s.textContent = "TMK Performances \u2014 " + formateur;
+  s.textContent = "Document interne - TMK Performances";
   tuiles.appendChild(s);
 }
 
@@ -198,6 +198,9 @@ document.addEventListener("keydown", e => {
   else if (e.key === "p" || e.key === "P") projection();
   else if (e.key === "f" || e.key === "F") plein();
 });
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && ["s","p","u"].includes(e.key.toLowerCase())) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("copy", e => e.preventDefault());
 document.addEventListener("cut", e => e.preventDefault());
